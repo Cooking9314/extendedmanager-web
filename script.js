@@ -140,15 +140,36 @@
   window.addEventListener('resize', requestScroll);
 
   /* ----- Появление блоков и счётчики ----- */
+  function revealNow(el) {
+    el.classList.add('is-in');
+  }
+
   var revealObserver = new IntersectionObserver(function (entries) {
     entries.forEach(function (entry) {
       if (!entry.isIntersecting) return;
-      entry.target.classList.add('is-in');
+      revealNow(entry.target);
       revealObserver.unobserve(entry.target);
     });
   }, { threshold: .12, rootMargin: '0px 0px -40px 0px' });
 
-  $$('.reveal').forEach(function (el) { revealObserver.observe(el); });
+  var tallRevealObserver = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      revealNow(entry.target);
+      tallRevealObserver.unobserve(entry.target);
+    });
+  }, { threshold: 0 });
+
+  $$('.reveal').forEach(function (el) {
+    var rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight && rect.bottom > 0) {
+      revealNow(el);
+    } else if (rect.height > window.innerHeight * 0.5 || el.classList.contains('docs-shell')) {
+      tallRevealObserver.observe(el);
+    } else {
+      revealObserver.observe(el);
+    }
+  });
 
   function countUp(el) {
     var target = parseInt(el.getAttribute('data-count'), 10);
