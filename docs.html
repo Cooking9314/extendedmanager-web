@@ -78,40 +78,100 @@
 
   <section class="section docs-section">
     <div class="container">
+      <div class="docs-mobile-bar">
+        <button class="docs-drawer-btn" id="docs-drawer-open" type="button" aria-expanded="false" aria-controls="docs-side">
+          <svg class="docs-drawer-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M9 4v16" fill="none" stroke="currentColor" stroke-width="1.9"/></svg>
+          <span class="docs-drawer-btn-text">
+            <span class="docs-drawer-kicker">Навигация</span>
+            <span class="docs-drawer-current" id="docs-drawer-current">Обзор и быстрый старт</span>
+          </span>
+          <span class="docs-drawer-pill">Разделы</span>
+        </button>
+      </div>
       <div class="docs-shell reveal">
-        <aside class="docs-side">
+        <aside class="docs-side" id="docs-side" aria-label="Навигация по документации">
+          <div class="docs-side-head">
+            <span class="docs-side-title">Навигация</span>
+            <button class="docs-side-close" id="docs-drawer-close" type="button" aria-label="Закрыть навигацию">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </button>
+          </div>
+          <div class="docs-scope" id="docs-scope">
+            <button class="docs-scope-trigger" id="docs-scope-trigger" type="button" aria-expanded="false" aria-controls="docs-scope-menu">
+              <span class="docs-scope-ico" id="docs-scope-current-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3Z"/><path d="M12 12 4 7.5"/><path d="M12 12l8-4.5"/><path d="M12 12v9"/></svg>
+              </span>
+              <span class="docs-scope-text">
+                <strong id="docs-scope-current-title">Minecraft</strong>
+                <span id="docs-scope-current-desc">Документация по Minecraft</span>
+              </span>
+              <svg class="docs-scope-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="docs-scope-menu" id="docs-scope-menu" role="group" aria-label="Раздел документации">
+              <div class="docs-scope-menu-inner">
+                <button class="docs-scope-btn is-active" type="button" data-scope="minecraft" aria-pressed="true">
+                  <span class="docs-scope-ico" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3Z"/><path d="M12 12 4 7.5"/><path d="M12 12l8-4.5"/><path d="M12 12v9"/></svg>
+                  </span>
+                  <span class="docs-scope-text">
+                    <strong>Minecraft</strong>
+                    <span>Документация по Minecraft</span>
+                  </span>
+                </button>
+                <button class="docs-scope-btn" type="button" data-scope="api" aria-pressed="false">
+                  <span class="docs-scope-ico" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></svg>
+                  </span>
+                  <span class="docs-scope-text">
+                    <strong>API</strong>
+                    <span>Документация по API</span>
+                  </span>
+                </button>
+              </div>
+            </div>
+          </div>
           <label class="docs-search">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.8-3.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
             <input id="docs-search" type="search" placeholder="Поиск" autocomplete="off">
             <kbd>Ctrl F</kbd>
           </label>
           <p class="docs-found" id="docs-found" hidden></p>
+          <div class="docs-side-toc" id="docs-side-toc" hidden>
+            <p class="docs-side-toc-title">На этой странице</p>
+            <ul id="docs-side-toc-list"></ul>
+          </div>
           <nav class="docs-nav" aria-label="Разделы документации">
-            <p class="docs-group">FAQs</p>
-            <button class="docs-link" type="button" data-doc="faq">Вопросы и проблемы</button>
-            <p class="docs-group">Конфигурация</p>
-            <button class="docs-link is-active" type="button" data-doc="start">Обзор и быстрый старт</button>
-            <button class="docs-link" type="button" data-doc="core">Ядро и модули</button>
-            <button class="docs-link" type="button" data-doc="database">База данных</button>
-            <button class="docs-link" type="button" data-doc="worlds">Миры и спавны</button>
-            <button class="docs-link" type="button" data-doc="heads">Головы игроков</button>
-            <p class="docs-group">Модули</p>
-            <button class="docs-link" type="button" data-doc="security">Безопасность</button>
-            <button class="docs-link" type="button" data-doc="npc">NPC</button>
-            <button class="docs-link" type="button" data-doc="discord">Discord-бот</button>
-            <button class="docs-link" type="button" data-doc="api">API для аддонов</button>
-            <button class="docs-link" type="button" data-doc="restart">Перезапуск</button>
-            <p class="docs-group">Команды</p>
-            <button class="docs-link" type="button" data-doc="cmd-rules">Общее о командах</button>
-<p class="docs-group">Интеграции</p>
-            <button class="docs-link" type="button" data-doc="proxy">Прокси и сеть</button>
-            <button class="docs-link" type="button" data-doc="hooks">Сторонние плагины</button>
-            <p class="docs-group">Сообщения</p>
-            <button class="docs-link" type="button" data-doc="chat">Чат и рассылка</button>
-            <button class="docs-link" type="button" data-doc="adminaction">Действия администрации</button>
-            <button class="docs-link" type="button" data-doc="motd">MOTD и иконка</button>
-            <button class="docs-link" type="button" data-doc="text">Оформление текста</button>
-            <button class="docs-link" type="button" data-doc="placeholders">Плейсхолдеры</button>
+            <button class="docs-link docs-link-solo" type="button" data-doc="faq" data-scope="minecraft" data-keywords="вопросы и проблемы частые вопросы">FAQs</button>
+            <p class="docs-group" data-scope="minecraft">Конфигурация</p>
+            <button class="docs-link is-active" type="button" data-doc="start" data-scope="minecraft">Обзор и быстрый старт</button>
+            <button class="docs-link" type="button" data-doc="core" data-scope="minecraft">Ядро и модули</button>
+            <button class="docs-link" type="button" data-doc="database" data-scope="minecraft">База данных</button>
+            <button class="docs-link" type="button" data-doc="worlds" data-scope="minecraft">Миры и спавны</button>
+            <button class="docs-link" type="button" data-doc="heads" data-scope="minecraft">Головы игроков</button>
+            <p class="docs-group" data-scope="minecraft">Модули</p>
+            <button class="docs-link" type="button" data-doc="security" data-scope="minecraft">Безопасность</button>
+            <button class="docs-link" type="button" data-doc="npc" data-scope="minecraft">NPC</button>
+            <button class="docs-link" type="button" data-doc="discord" data-scope="minecraft">Discord-бот</button>
+            <button class="docs-link" type="button" data-doc="restart" data-scope="minecraft">Перезапуск</button>
+            <p class="docs-group" data-scope="minecraft">Команды</p>
+            <button class="docs-link" type="button" data-doc="cmd-rules" data-scope="minecraft">Общее о командах</button>
+            <p class="docs-group" data-scope="minecraft">Интеграции</p>
+            <button class="docs-link" type="button" data-doc="proxy" data-scope="minecraft">Прокси и сеть</button>
+            <button class="docs-link" type="button" data-doc="hooks" data-scope="minecraft">Сторонние плагины</button>
+            <p class="docs-group" data-scope="minecraft">Сообщения</p>
+            <button class="docs-link" type="button" data-doc="chat" data-scope="minecraft">Чат и рассылка</button>
+            <button class="docs-link" type="button" data-doc="adminaction" data-scope="minecraft">Действия администрации</button>
+            <button class="docs-link" type="button" data-doc="motd" data-scope="minecraft">MOTD и иконка</button>
+            <button class="docs-link" type="button" data-doc="text" data-scope="minecraft">Оформление текста</button>
+            <button class="docs-link" type="button" data-doc="placeholders" data-scope="minecraft">Плейсхолдеры</button>
+
+            <p class="docs-group" data-scope="api">Основы</p>
+            <button class="docs-link" type="button" data-doc="api" data-scope="api">Обзор и подключение</button>
+            <button class="docs-link" type="button" data-doc="api-addon" data-scope="api">Минимальный аддон и ограничения</button>
+            <p class="docs-group" data-scope="api">Справочник</p>
+            <button class="docs-link" type="button" data-doc="api-services" data-scope="api">Сервисы</button>
+            <button class="docs-link" type="button" data-doc="api-events" data-scope="api">События</button>
+            <button class="docs-link" type="button" data-doc="api-extend" data-scope="api">Плейсхолдеры и команды</button>
           </nav>
           <p class="docs-empty" hidden>Ничего не найдено</p>
         </aside>
@@ -170,7 +230,7 @@
   motd: false
   npc: false
   discord: false</code></pre></div>
-            <div class="callout callout-note"><p>С 0.15.0 <code>utils</code> больше не модуль: планировщик перезапуска и <code>/em restart</code> работают всегда, а ключ <code>modules.utils</code> автообновление убирает из файла. С 0.15.1 модуля <code>api</code> тоже нет: HTTP API и его ключ удалены, а Java API для аддонов работает независимо от <code>modules</code>. Модулей пять.</p></div>
+            <div class="callout callout-note"><p>С 0.15.0 <code>utils</code> больше не модуль: планировщик перезапуска и <code>/em restart</code> работают всегда, а ключ <code>modules.utils</code> автообновление убирает из файла. Java API для аддонов работает независимо от <code>modules</code>. Модулей пять.</p></div>
 
             <h3 id="core-keys">Основные секции</h3>
             <table class="req req-wide">
@@ -217,7 +277,7 @@
     password: ""
     use-ssl: false</code></pre></div>
             <h3 id="db-tables">Таблицы</h3>
-            <p>Плагин сам ведёт схему: при старте и после <code>/em reload</code> он сравнивает номер схемы в таблице <code>&lt;префикс&gt;meta</code> со своим и добирает недостающие таблицы и колонки. В 0.15.1 номер схемы 15, она убирает запись <code>api_key</code>.</p>
+            <p>Плагин сам ведёт схему: при старте и после <code>/em reload</code> он сравнивает номер схемы в таблице <code>&lt;префикс&gt;meta</code> со своим и добирает недостающие таблицы и колонки. В 0.15.1 номер схемы 15.</p>
             <table class="req req-wide">
               <tbody>
                 <tr><th><code>accounts</code></th><td>аккаунты игроков: пароль Argon2id, SID мультиаккаунта, IP, дата последнего входа</td></tr>
@@ -228,7 +288,7 @@
                 <tr><th><code>auth_sessions</code></th><td>сессии входа: в общей базе их видят все серверы сети</td></tr>
                 <tr><th><code>inventories</code></th><td>снимки инвентаря для <code>/invsee</code> и <code>/trade</code></td></tr>
                 <tr><th><code>playtime</code></th><td>наигранное время по суткам, из него собран <code>/toponline</code> (0.15.0)</td></tr>
-                <tr><th><code>meta</code></th><td>номер схемы; до 0.15.1 здесь же лежал ключ HTTP API, схема 15 удалила эту запись</td></tr>
+                <tr><th><code>meta</code></th><td>номер схемы базы данных и служебные метаданные</td></tr>
               </tbody>
             </table>
             <div class="callout callout-note"><p>Без базы таблица <code>playtime</code> не заводится: <code>/toponline</code> считает только нынешний онлайн и пишет в журнал предупреждение <code>toponline.memory</code>.</p></div>
@@ -631,10 +691,10 @@ guild-id: ""</code></pre></div>
             </div>
           </article>
 
-          <article class="doc" id="doc-api" data-group="Модули">
-            <p class="doc-crumbs">Документация <span>/</span> Модули</p>
+          <article class="doc" id="doc-api" data-group="Основы" data-scope="api">
+            <p class="doc-crumbs">Документация <span>/</span> API <span>/</span> Основы</p>
             <h2>API для аддонов</h2>
-            <p class="doc-lead">С 0.15.1 вместо HTTP API плагин отдаёт Java слой <code>ru.extendedmanager.api</code>: фасад <code>ExtendedManagerApi</code>, четырнадцать сервисов, двенадцать публичных событий и две точки расширения для своих плейсхолдеров и команд. Своего файла у слоя нет, он включён всегда и не зависит от секции <code>modules</code>.</p>
+            <p class="doc-lead">Java слой <code>ru.extendedmanager.api</code>: фасад <code>ExtendedManagerApi</code>, четырнадцать сервисов, двенадцать публичных событий и две точки расширения для своих плейсхолдеров и команд. Своего файла у слоя нет, он включён всегда и не зависит от секции <code>modules</code>.</p>
 
             <h3 id="api-connect">Как подключиться</h3>
             <ol class="steps">
@@ -674,9 +734,66 @@ ExtendedManagerApi api = ExtendedManagerApi.of(Bukkit.getPluginManager()
               </tbody>
             </table>
             <div class="callout callout-note"><p>Отсутствующее значение отдаётся <code>Optional.empty()</code>, пустым списком или <code>false</code>: <code>null</code> не возвращает ни один метод чтения.</p></div>
+          </article>
 
-            <h3 id="api-services">Сервисы</h3>
-            <p>Фасад отдаёт четырнадцать сервисов, по одному на половину плагина. Общей цели у наказаний и действий служит record <code>Target</code> с <code>uuid</code>, <code>name</code>, <code>sid</code> и удобными <code>display()</code>, <code>online()</code>, <code>player()</code>.</p>
+          <article class="doc" id="doc-api-addon" data-group="Основы" data-scope="api">
+            <p class="doc-crumbs">Документация <span>/</span> API <span>/</span> Основы</p>
+            <h2>Минимальный аддон и ограничения</h2>
+            <p class="doc-lead">Готовый шаблон плагина-аддона, границы доступа слоя и разбор частых проблем при подключении к фасаду.</p>
+
+            <h3 id="api-minimal">Минимальный аддон</h3>
+            <div class="code-block code-java"><button class="copy-btn" type="button">Копировать</button><pre><code>public final class MyAddon extends JavaPlugin {
+
+    private ExtendedManagerApi api;
+
+    @Override
+    public void onEnable() {
+        api = ExtendedManagerApi.of(getServer().getPluginManager()
+                .getPlugin("ExtendedManager"));
+        if (api == null) {
+            getLogger().severe("ExtendedManager не найден, аддон выключается.");
+            getServer().getPluginManager().disablePlugin(this);
+            return;
+        }
+        getServer().getPluginManager().registerEvents(new Listener() {
+            @EventHandler
+            public void onBan(PlayerBanEvent event) {
+                getServer().getConsoleSender().sendMessage("Забанен " + event.name());
+            }
+        }, this);
+    }
+
+    @Override
+    public void onDisable() {
+        if (api != null) {
+            api.commands().unregisterAll(this);
+            api.placeholders().unregisterAll(this);
+        }
+    }
+}</code></pre></div>
+
+            <h3 id="api-hidden">Чего слой не отдаёт</h3>
+            <ul class="chips">
+              <li>пароли и их хеши</li><li>поток консоли</li><li>правку конфигов</li><li>произвольные таблицы</li>
+            </ul>
+            <table class="req req-wide">
+              <tbody>
+                <tr><th>Пароли и хеши</th><td>есть проверка и установка, но не сохранённое значение</td></tr>
+                <tr><th>Консоль и файлы</th><td>поток журнала, правка конфигурации и чтение произвольных таблиц остались у администратора, а не у аддона</td></tr>
+              </tbody>
+            </table>
+            <div class="callout callout-info"><p>Сервером по-прежнему командуют консоль, RCON и сами команды плагина. Проверить слой можно контрактом: <code>ApiContractTest</code> следит, что сервисы создаёт только плагин, у каждого события свой постоянный <code>HandlerList</code>, а DTO не отдают наружу пароли и хеши.</p></div>
+
+            <h3 id="faq-api">ExtendedManagerApi.get() возвращает null</h3>
+            <p>Фасад создаётся вместе с Extended Manager, поэтому <code>null</code> означает, что плагина в момент обращения ещё нет. Проверьте JAR в <code>plugins/</code>, строку <code>depend: [ExtendedManager]</code> в <code>plugin.yml</code> аддона и место обращения: фасад берут в <code>onEnable</code>, а не в статическом блоке. Тем же списком проверяются пропавшие ключи и команды аддона: свой <code>%em_имя%</code> не перекрывает ключ ядра, имя команды должно быть свободно в реестре Bukkit и не занято Extended Manager, а <code>register</code> в отказе возвращает <code>false</code>. Имя и ключа, и команды задаётся одними символами: строчные буквы, цифры и подчёркивание от 2 до 32 символов.</p>
+          </article>
+
+          <article class="doc" id="doc-api-services" data-group="Справочник" data-scope="api">
+            <p class="doc-crumbs">Документация <span>/</span> API <span>/</span> Справочник</p>
+            <h2>Сервисы</h2>
+            <p class="doc-lead">Фасад отдаёт четырнадцать сервисов, по одному на половину плагина. Общей цели у наказаний и действий служит record <code>Target</code> с <code>uuid</code>, <code>name</code>, <code>sid</code> и удобными <code>display()</code>, <code>online()</code>, <code>player()</code>.</p>
+
+            <h3 id="api-services">Четырнадцать сервисов фасада</h3>
             <table class="req req-wide">
               <tbody>
                 <tr><th><code>players()</code></th><td><code>byUuid</code>, <code>byName</code>, <code>online</code>, <code>onlineCount</code>, <code>visibleTo</code> и <code>canSee</code> с учётом vanish, <code>resolve</code> и <code>selector</code> по нику, SID или селектору <code>@a</code>, <code>@p</code>, <code>@r</code>, <code>sidOf</code>, <code>isSid</code></td></tr>
@@ -696,9 +813,14 @@ ExtendedManagerApi api = ExtendedManagerApi.of(Bukkit.getPluginManager()
               </tbody>
             </table>
             <div class="callout callout-note"><p>Каждый сервис дополнительно отвечает <code>available()</code> там, где работу ограничивает выключенный модуль или недоступная база, и <code>enabled()</code> там, где ограничивает собственный конфиг сервиса.</p></div>
+          </article>
 
-            <h3 id="api-events">События</h3>
-            <p>Двенадцать событий пакета <code>ru.extendedmanager.api.event</code> шлются из главного потока и покрывают те же точки, что и команды плагина, поэтому порядок их появления не зависит от того, кто вызвал действие. У каждого есть <code>getHandlerList()</code>, слушать его можно обычным <code>@EventHandler</code>.</p>
+          <article class="doc" id="doc-api-events" data-group="Справочник" data-scope="api">
+            <p class="doc-crumbs">Документация <span>/</span> API <span>/</span> Справочник</p>
+            <h2>События</h2>
+            <p class="doc-lead">Двенадцать событий пакета <code>ru.extendedmanager.api.event</code> шлются из главного потока и покрывают те же точки, что и команды плагина, поэтому порядок их появления не зависит от того, кто вызвал действие. У каждого есть <code>getHandlerList()</code>, слушать его можно обычным <code>@EventHandler</code>.</p>
+
+            <h3 id="api-events">Двенадцать публичных событий</h3>
             <table class="req req-wide">
               <tbody>
                 <tr><th><code>PlayerBanEvent</code></th><td>бан записан и игрок выброшен: <code>admin</code>, <code>target</code>, <code>name</code>, <code>sid</code>, <code>seconds</code>, <code>permanent()</code>, <code>reason</code></td></tr>
@@ -716,6 +838,12 @@ ExtendedManagerApi api = ExtendedManagerApi.of(Bukkit.getPluginManager()
               </tbody>
             </table>
             <div class="callout callout-warn"><p><code>AdminActionEvent</code> даёт аддону снять или переписать сообщение <code>admin_actions</code>. Отменённое событие не уходит ни в чат, ни в Discord, но само действие над игроком остаётся, а личное сообщение цели из секции <code>target</code> приходит независимо от отмены.</p></div>
+          </article>
+
+          <article class="doc" id="doc-api-extend" data-group="Справочник" data-scope="api">
+            <p class="doc-crumbs">Документация <span>/</span> API <span>/</span> Справочник</p>
+            <h2>Плейсхолдеры и команды</h2>
+            <p class="doc-lead">Две точки расширения для аддонов: собственные ключи <code>%em_имя%</code> с аргументом после двоеточия и команды с поддержкой <code>command_config.yml</code> и задержек.</p>
 
             <h3 id="api-placeholders">Свои плейсхолдеры</h3>
             <div class="code-block code-java"><button class="copy-btn" type="button">Копировать</button><pre><code>api.placeholders().register(this, "rank_score", (player, argument) -&gt;
@@ -757,54 +885,6 @@ ExtendedManagerApi api = ExtendedManagerApi.of(Bukkit.getPluginManager()
               </tbody>
             </table>
             <p>Имя команды: строчные буквы, цифры и подчёркивание от 2 до 32 символов, свободное в реестре Bukkit и не занятое самим Extended Manager. Команда попадает в реестр под своим именем и вызывается как <code>/whois</code>; занятое имя не перезаписывается, <code>register</code> на нём возвращает <code>false</code>. Проверки модуля, блока команды и задержки плагин делает сам, дублировать их в аддоне не нужно. <code>unregister</code> и <code>unregisterAll(owner)</code> снимают команду без следа, а в <code>tab</code> плагин подставляет алиас, которым её позвали.</p>
-
-            <h3 id="api-minimal">Минимальный аддон</h3>
-            <div class="code-block code-java"><button class="copy-btn" type="button">Копировать</button><pre><code>public final class MyAddon extends JavaPlugin {
-
-    private ExtendedManagerApi api;
-
-    @Override
-    public void onEnable() {
-        api = ExtendedManagerApi.of(getServer().getPluginManager()
-                .getPlugin("ExtendedManager"));
-        if (api == null) {
-            getLogger().severe("ExtendedManager не найден, аддон выключается.");
-            getServer().getPluginManager().disablePlugin(this);
-            return;
-        }
-        getServer().getPluginManager().registerEvents(new Listener() {
-            @EventHandler
-            public void onBan(PlayerBanEvent event) {
-                getServer().getConsoleSender().sendMessage("Забанен " + event.name());
-            }
-        }, this);
-    }
-
-    @Override
-    public void onDisable() {
-        if (api != null) {
-            api.commands().unregisterAll(this);
-            api.placeholders().unregisterAll(this);
-        }
-    }
-}</code></pre></div>
-
-            <h3 id="api-hidden">Чего слой не отдаёт</h3>
-            <ul class="chips">
-              <li>пароли и их хеши</li><li>поток консоли</li><li>правку конфигов</li><li>произвольные таблицы</li><li>HTTP</li>
-            </ul>
-            <table class="req req-wide">
-              <tbody>
-                <tr><th>Пароли и хеши</th><td>есть проверка и установка, но не сохранённое значение</td></tr>
-                <tr><th>Консоль и файлы</th><td>поток журнала, правка конфигурации и чтение произвольных таблиц остались у администратора, а не у аддона</td></tr>
-                <tr><th>HTTP</th><td>транспорта больше нет: <code>api.host</code>, <code>api.port</code> и ключ приложения удалены вместе с модулем <code>api</code></td></tr>
-              </tbody>
-            </table>
-            <div class="doc-perms">
-              <div class="doc-perm"><code>extendedmanager.command.app</code><span class="perm-scope">удалено в 0.15.1</span><p class="perm-desc">Прежнее право подкоманды <code>/em app</code>, которая показывала ключ HTTP API.</p></div>
-              <div class="doc-perm"><code>extendedmanager.command.api</code><span class="perm-scope">удалено в 0.15.1</span><p class="perm-desc">Прежнее право <code>/em api key</code> под тем же ключом доступа.</p></div>
-            </div>
-            <div class="callout callout-info"><p>Сервером по-прежнему командуют консоль, RCON и сами команды плагина. Проверить слой можно контрактом: <code>ApiContractTest</code> следит, что сервисы создаёт только плагин, у каждого события свой постоянный <code>HandlerList</code>, DTO не отдают наружу пароли и хеши, а классы удалённого HTTP API не возвращаются в сборку.</p></div>
           </article>
 
           <article class="doc" id="doc-restart" data-group="Модули">
@@ -882,7 +962,7 @@ ExtendedManagerApi api = ExtendedManagerApi.of(Bukkit.getPluginManager()
             <h3 id="em-info">/em info</h3>
             <section class="doc-part doc-part-desc">
               <h4 class="doc-part-name">Описание</h4>
-              <p>Состояние сборки: версия плагина и ядра, Java и её поставщик, аптайм, игроки и миры, авторы, включённые модули и интеграции, тип базы, прокси-сеть и настройки голов из <code>player_heads</code>. Строки с адресом HTTP API в списке нет: модуль удалён в 0.15.1.</p>
+              <p>Состояние сборки: версия плагина и ядра, Java и её поставщик, аптайм, игроки и миры, авторы, включённые модули и интеграции, тип базы, прокси-сеть и настройки голов из <code>player_heads</code>.</p>
             </section>
             <section class="doc-part doc-part-set">
               <h4 class="doc-part-name">Настройка</h4>
@@ -4501,10 +4581,10 @@ links:
             <p><code>/setrank</code> и <code>/givedonate</code> требуют LuckPerms. Режим <code>ranks.mode: api</code> назначает группу через API, а <code>command</code> выполняет консольную команду из шаблона <code>ranks.command</code>. Оформление покупки задаёт секция <code>ranks.donate</code>.</p>
           </article>
 
-          <article class="doc" id="doc-faq" data-group="FAQs">
-            <p class="doc-crumbs">Документация <span>/</span> FAQs</p>
-            <h2>Вопросы и проблемы</h2>
-            <p class="doc-lead">Частые вопросы по установке, модулям, прокси, API для аддонов и наказаниям.</p>
+          <article class="doc" id="doc-faq" data-scope="minecraft">
+            <p class="doc-crumbs">Документация</p>
+            <h2>FAQs</h2>
+            <p class="doc-lead">Частые вопросы и проблемы по установке, модулям, прокси и наказаниям.</p>
 
             <div class="callout callout-note"><p>Если ответа нет, начните с <code>/em info</code> и <code>/em hooks</code>: они показывают версию, модули и состояние интеграций.</p></div>
             <h3 id="faq-module">Команда отвечает module-disabled</h3>
@@ -4513,16 +4593,13 @@ links:
             <h3 id="faq-proxy">Вход по IP ошибается за прокси</h3>
             <p>Без включённой поддержки прокси сервер видит адрес машины-прокси вместо адресов игроков. Включите поддержку прокси в <code>spigot.yml</code> (<code>bungeecord: true</code> для BungeeCord и Waterfall) и передачу адресов на Velocity (<code>forwarding</code> в <code>velocity.toml</code>). Плагин сверяет это при <code>proxy.check-server-config: true</code>.</p>
 
-            <h3 id="faq-api">ExtendedManagerApi.get() возвращает null</h3>
-            <p>Фасад создаётся вместе с Extended Manager, поэтому <code>null</code> означает, что плагина в момент обращения ещё нет. Проверьте JAR в <code>plugins/</code>, строку <code>depend: [ExtendedManager]</code> в <code>plugin.yml</code> аддона и место обращения: фасад берут в <code>onEnable</code>, а не в статическом блоке. Тем же списком проверяются пропавшие ключи и команды аддона: свой <code>%em_имя%</code> не перекрывает ключ ядра, имя команды должно быть свободно в реестре Bukkit и не занято Extended Manager, а <code>register</code> в отказе возвращает <code>false</code>. Имя и ключа, и команды задаётся одними символами: строчные буквы, цифры и подчёркивание от 2 до 32 символов.</p>
-
             <h3 id="faq-262">Нужна версия для 26.2</h3>
             <p>Для Minecraft 26.2 есть отдельная сборка того же 0.15.1 (дерево <code>26.2</code> в репозитории). Основная сборка рассчитана на Paper API 26.3.</p>
 
             <h3 id="faq-config">Где новые ключи конфигурации</h3>
             <p>Служебный <code>config-version</code> обновляется сам: при первом запуске новой версии недостающие ключи добавляются, а ваши значения сохраняются. Настройки наказаний и SID переехали в <code>punishments.yml</code> и <code>SID_config.yml</code> автоматически.</p>
             <p>Секция <code>commands</code> живёт блоками <code>enable</code>, <code>aliases</code> и <code>cooldown</code> с 0.14.1, тогда же из файлов исчезли ключи удалённых <code>/nickname</code> и <code>/forcename</code>. Перед каждым структурным шагом файл копируется в <code>backups/</code>, поэтому прежнюю правку можно вернуть.</p>
-            <p>В 0.15.1 автообновление убирает следы удалённого HTTP API: ключ <code>modules.api</code> и секцию <code>api</code> с <code>api.host</code> и <code>api.port</code> из <code>config.yml</code>, тексты <code>messages.app-key*</code> и <code>messages.api-key*</code>, строку <code>info.api</code> и справки подкоманды <code>em app</code> с её прежним именем <code>em api</code> из <code>main_messages.yml</code>. Схема базы 15 удаляет запись <code>api_key</code> из технической таблицы <code>&lt;префикс&gt;meta</code>. После обновления номера файлов такие: <code>config.yml</code> 13, <code>main_messages.yml</code> 21, <code>command_config.yml</code> 13, <code>discord_messages.yml</code> 5.</p>
+            <p>В 0.15.1 автообновление обновляет схему базы до версии 15, а номера файлов конфигурации становятся такими: <code>config.yml</code> 13, <code>main_messages.yml</code> 21, <code>command_config.yml</code> 13, <code>discord_messages.yml</code> 5.</p>
 
             <h3 id="faq-sid">Бан по адресу задел других игроков</h3>
             <p>За одним адресом может стоять несколько человек. Оставьте <code>ip-link.skip-local: true</code> и переключите <code>ip-link.action: warn</code>: тогда администрация получает предупреждение, а автоматического бана нет.</p>
@@ -4582,6 +4659,7 @@ links:
         <p class="muted small">Sunrise Studios</p>
       </div>
     </div>
+    <p class="footer-copy muted small">© Sunrise Studios. 2026</p>
   </div>
   <div class="container footer-legal">
     <p>Не является официальным продуктом Minecraft. Не одобрено и не связано с Mojang или Microsoft.</p>
@@ -4591,6 +4669,15 @@ links:
 <button class="to-top" type="button" aria-label="Наверх">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V6m-6 6 6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
 </button>
+
+<div class="docs-backdrop" id="docs-backdrop" hidden></div>
+
+<nav class="mobile-dock" aria-label="Разделы сайта">
+  <a href="index.html"><svg class="dock-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>Главная</span></a>
+  <a href="docs.html" class="is-active" aria-current="page"><svg class="dock-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg><span>Доки</span></a>
+  <a href="updates.html"><svg class="dock-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg><span>Релизы</span></a>
+  <a href="roadmap.html"><svg class="dock-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14"/><path d="M8 8h8"/><path d="M8 12h8"/><path d="M8 16h5"/></svg><span>План</span><em class="dock-badge" aria-label="Скоро">Скоро</em></a>
+</nav>
 
 </body>
 </html>

@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Обновления Extended Manager</title>
-<meta name="description" content="История релизов Extended Manager: 0.15.1 «Addon API»: Java API для аддонов, четырнадцать сервисов, двенадцать событий и удаление HTTP API; 0.15.0 «Megapatch»: упоминания @ник, админ-чат с #, /clearchat, /symbol, /me, /do, /roll, /try, /toponline, Plasmo Voice и BlueMap; 0.14.2: голова игрока значком в чате; и более ранние версии с разделением на крупные обновления, обновления и патчи.">
+<meta name="description" content="История релизов Extended Manager: 0.15.1 «Addon API»: Java API для аддонов, четырнадцать сервисов и двенадцать событий; 0.15.0 «Megapatch»: упоминания @ник, админ-чат с #, /clearchat, /symbol, /me, /do, /roll, /try, /toponline, Plasmo Voice и BlueMap; 0.14.2: голова игрока значком в чате; и более ранние версии с разделением на крупные обновления, обновления и патчи.">
 <meta name="theme-color" content="#0a0c11">
 <meta property="og:title" content="Обновления Extended Manager: история релизов">
-<meta property="og:description" content="Что нового в 0.15.1 «Addon API» и предыдущих версиях: Java API для аддонов, четырнадцать сервисов, двенадцать событий, удаление HTTP API, упоминания в чате, семь новых команд, интеграции Plasmo Voice и BlueMap, безопасность, Velocity, чат и наказания. Релизы разделены на крупные обновления, обновления и патчи.">
+<meta property="og:description" content="Что нового в 0.15.1 «Addon API» и предыдущих версиях: Java API для аддонов, четырнадцать сервисов, двенадцать событий, упоминания в чате, семь новых команд, интеграции Plasmo Voice и BlueMap, безопасность, Velocity, чат и наказания. Релизы разделены на крупные обновления, обновления и патчи.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234fa9ff'/%3E%3Cstop offset='1' stop-color='%237d5cff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Cpath d='M13.69%2020.63L6%2020.63L6%2011.37L13.52%2011.37L13.52%2013.73L9.07%2013.73L9.07%2014.81L12.98%2014.81L12.98%2017.06L9.07%2017.06L9.07%2018.27L13.69%2018.27L13.69%2020.63M17.74%2020.63L14.9%2020.63L14.9%2011.37L17.46%2011.37L20.47%2016.3L23.41%2011.37L25.97%2011.37L26%2020.63L23.16%2020.63L23.13%2016.41L21.12%2019.79L19.75%2019.79L17.74%2016.56L17.74%2020.63' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -208,16 +208,15 @@
               <time datetime="2026-11-23">23 ноября 2026</time>
               <ul class="chips release-tags"><li>API</li><li>конфиг</li><li>база</li></ul>
             </div>
-            <p class="release-note">HTTP API и приложение управления убраны, вместо них Java API для аддонов.</p>
+            <p class="release-note">Java API для аддонов: сервисы, события, плейсхолдеры и команды.</p>
             <ul class="release-list">
-              <li class="k-remove">HTTP API удалён полностью: транспорт с маршрутами <code>/api/v1/*</code>, секция <code>api</code> в <code>config.yml</code>, подкоманда <code>/em app key</code> и права <code>extendedmanager.command.app</code> с <code>extendedmanager.command.api</code>. Приложение управления больше не поддерживается: сервером командуют консоль, RCON и сами команды плагина.</li>
               <li class="k-add">Java API для аддонов <code>ru.extendedmanager.api</code>: фасад <code>ExtendedManagerApi</code> и четырнадцать сервисов. Игроки и аккаунты с SID, наказания, мьюты, предупреждения, чат и рассылки, статусы, снимки инвентаря, время в игре, Discord, перезапуск и состояние сервера.</li>
               <li class="k-add">Двенадцать публичных событий в <code>ru.extendedmanager.api.event</code>: баны, мьюты, варны, vanish, AFK, freeze и перезапуск. <code>AdminActionEvent</code> отменяемый: слушатель вправе не выпускать действие администрации в чат и Discord.</li>
               <li class="k-add">Две точки расширения: аддон регистрирует свой ключ <code>%em_имя%</code> с аргументом после двоеточия и свою команду. Модуль Extended Manager, блок команды в <code>command_config.yml</code> с задержкой и право из <code>plugin.yml</code> отрабатывают до вашего обработчика.</li>
               <li class="k-change">Слой ведёт тот же менеджер плагина, что и одноимённая команда, поэтому публикация в чат, запись в базу и причина кика остаются целыми. Своего файла у API нет, он работает при любых <code>modules</code>.</li>
-              <li class="k-other">Автообновление убирает ключ <code>modules.api</code>, секцию <code>api</code>, тексты <code>messages.app-key*</code> и <code>messages.api-key*</code>, строку <code>info.api</code> и справки подкоманды <code>em app</code> с её прежним именем <code>em api</code>. Файлы версий: <code>config.yml</code> 13, <code>main_messages.yml</code> 21, <code>command_config.yml</code> 13, <code>discord_messages.yml</code> 5.</li>
-              <li class="k-other">Схема базы стала 15: она удаляет запись <code>api_key</code> из технической таблицы <code>&lt;префикс&gt;meta</code>.</li>
-              <li class="k-sec">Тест контракта следит, что сервисы создаёт только плагин, у каждого события свой постоянный <code>HandlerList</code>, объекты наружу не отдают пароли и хеши, а классы удалённого HTTP API не возвращаются в сборку.</li>
+              <li class="k-other">Номера файлов конфигураций обновлены: <code>config.yml</code> 13, <code>main_messages.yml</code> 21, <code>command_config.yml</code> 13, <code>discord_messages.yml</code> 5.</li>
+              <li class="k-other">Схема базы данных обновлена до версии 15.</li>
+              <li class="k-sec">Тест контракта следит, что сервисы создаёт только плагин, у каждого события свой постоянный <code>HandlerList</code>, а объекты наружу не отдают пароли и хеши.</li>
             </ul>
           </div>
         </article>
@@ -262,7 +261,7 @@
               <li class="k-add"><code>%em_playerhead%</code> рисует голову прямо в чате: на Paper это объектный компонент Adventure 5, аргумент после двоеточия берёт другого игрока по имени или UUID.</li>
               <li class="k-add">Секция <code>player_heads</code> получила <code>inline</code> и <code>hat</code>: первый флаг возвращает ссылку вместо значка, второй убирает слой шляпы.</li>
               <li class="k-change"><code>%em_playerbody%</code> остаётся ссылкой на полный скин: объектный компонент умеет рисовать только голову.</li>
-              <li class="k-change">PlaceholderAPI, TAB, HTTP API и ядра без Adventure 5 получают прежнюю ссылку из <code>avatar_api_url</code>, поэтому чат, TAB и приложение показывают одно и то же.</li>
+              <li class="k-change">PlaceholderAPI, TAB и ядра без Adventure 5 получают прежнюю ссылку из <code>avatar_api_url</code>, поэтому чат и TAB показывают одно и то же.</li>
               <li class="k-change">Скин онлайн-игрока берётся из его профиля Paper, у офлайн-игрока используется кэш, а без текстур в текст попадает имя или UUID.</li>
               <li class="k-fix">Последняя страница <code>/em help</code> больше не выходит за границы списка команд и не падает с <code>IndexOutOfBoundsException</code>.</li>
               <li class="k-fix">Номер страницы меньше первого теперь отвечает <code>help.page-invalid</code>, а не печатает пустую справку.</li>
@@ -275,16 +274,15 @@
             <div class="release-head">
               <span class="release-version">0.14.1</span>
               <time datetime="2026-11-15">15 ноября 2026</time>
-              <ul class="chips release-tags"><li>команды</li><li>конфиг</li><li>API</li></ul>
+              <ul class="chips release-tags"><li>команды</li><li>конфиг</li><li>плейсхолдеры</li></ul>
             </div>
             <ul class="release-list">
               <li class="k-add"><code>%em_playerhead%</code> и <code>%em_playerbody%</code> отдают ссылку на картинку головы и всего скина; адрес сервиса и размер задаёт секция <code>player_heads</code>.</li>
               <li class="k-add">У каждой команды свой блок в <code>command_config.yml</code>: <code>enable</code>, список <code>aliases</code> и <code>cooldown</code> с длительностью и правом на обход.</li>
               <li class="k-add">Алиасы работают и в чате: <code>/gm</code> выполняется как <code>/gamemode</code> с её правом и задержкой; задержка отвечает сообщением <code>command-cooldown</code>.</li>
               <li class="k-change"><code>/em help</code> стал постраничным, а <code>/em help &lt;команда&gt;</code> показывает синтаксис и право одной команды.</li>
-              <li class="k-change"><code>/em info</code> добавил аптайм, игроков, адрес API, режим сети и настройки голов.</li>
+              <li class="k-change"><code>/em info</code> добавил аптайм, игроков, режим сети и настройки голов.</li>
               <li class="k-change"><code>/em reload</code> идёт по этапам: сбой одного не мешает остальным, а в конце печатается отчёт с числами и временем.</li>
-              <li class="k-change"><code>/em api key</code> переименован в <code>/em app key</code>; прежнее имя подкоманды и право <code>extendedmanager.command.api</code> продолжают работать.</li>
               <li class="k-remove"><code>/nickname</code> и <code>/forcename</code> удалены: видимое имя даёт аккаунт, ключи автообновление убирает из конфигурации.</li>
               <li class="k-other">Рамки из псевдографики убраны из всех сообщений плагина.</li>
               <li class="k-sec">Перед структурной миграцией файл копируется в <code>backups/</code>, поэтому правка владельца не теряется.</li>
@@ -297,12 +295,11 @@
             <div class="release-head">
               <span class="release-version">0.14.0</span>
               <time datetime="2026-11-14">14 ноября 2026</time>
-              <ul class="chips release-tags"><li>безопасность</li><li>API</li><li>utils</li></ul>
+              <ul class="chips release-tags"><li>безопасность</li><li>utils</li></ul>
             </div>
             <ul class="release-list">
               <li class="k-sec">Пароли игроков хранятся только в виде стойких хешей; старые записи тихо обновляются при входе.</li>
-              <li class="k-sec">Ключ API генерируется один раз, хранится в базе и показывается командой <code>/em api key</code>; сверка по SHA3-512.</li>
-              <li class="k-add">Модуль <code>utils</code>: перезапуск по расписанию, командой <code>/em restart</code> и из API: с предупреждениями и сохранением миров.</li>
+              <li class="k-add">Модуль <code>utils</code>: перезапуск по расписанию и командой <code>/em restart</code>, с предупреждениями и сохранением миров.</li>
               <li class="k-sec">Защита аккаунтов банит за мультиаккаунт причиной <code>Multiaccount</code>.</li>
               <li class="k-add">У каждого сообщения рассылки свои заголовок, подвал и звук.</li>
               <li class="k-add">Консоль пишет в админ-чат через <code>/say @текст</code>.</li>
@@ -333,10 +330,9 @@
             <div class="release-head">
               <span class="release-version">0.13.0</span>
               <time datetime="2026-11">ноябрь 2026</time>
-              <ul class="chips release-tags"><li>API</li><li>Paper 26.3</li></ul>
+              <ul class="chips release-tags"><li>Paper 26.3</li></ul>
             </div>
             <ul class="release-list">
-              <li class="k-add">HTTP API ядра: игроки и действия, аккаунты и привязки адресов, скины, инвентарь, чтение базы, консоль и SSE-потоки.</li>
               <li class="k-other">Сборка на Paper API 26.3; <code>build.cmd</code> собирает серверную и прокси-части.</li>
             </ul>
           </div>
@@ -940,6 +936,7 @@
         <p class="muted small">Sunrise Studios</p>
       </div>
     </div>
+    <p class="footer-copy muted small">© Sunrise Studios. 2026</p>
   </div>
   <div class="container footer-legal">
     <p>Не является официальным продуктом Minecraft. Не одобрено и не связано с Mojang или Microsoft.</p>
@@ -949,6 +946,13 @@
 <button class="to-top" type="button" aria-label="Наверх">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V6m-6 6 6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
 </button>
+
+<nav class="mobile-dock" aria-label="Разделы сайта">
+  <a href="index.html"><svg class="dock-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>Главная</span></a>
+  <a href="docs.html"><svg class="dock-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg><span>Доки</span></a>
+  <a href="updates.html" class="is-active" aria-current="page"><svg class="dock-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg><span>Релизы</span></a>
+  <a href="roadmap.html"><svg class="dock-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14"/><path d="M8 8h8"/><path d="M8 12h8"/><path d="M8 16h5"/></svg><span>План</span><em class="dock-badge" aria-label="Скоро">Скоро</em></a>
+</nav>
 
 </body>
 </html>

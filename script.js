@@ -13,7 +13,7 @@
     var layer = document.createElement('div');
     layer.className = 'bg-ambient';
     layer.setAttribute('aria-hidden', 'true');
-    layer.innerHTML = '<div class="bg-aurora"></div><div class="bg-grid"></div>';
+    layer.innerHTML = '<div class="bg-aurora bg-aurora-a"></div><div class="bg-aurora bg-aurora-b"></div><div class="bg-grid"></div>';
     var canvas = document.createElement('canvas');
     canvas.className = 'bg-particles';
     layer.appendChild(canvas);
@@ -23,15 +23,18 @@
     if (!ctx) return;
     var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     var colors = ['79,169,255', '85,224,208', '125,92,255', '199,146,234'];
-    var W = 0, H = 0, parts = [], running = true, raf = 0;
+    var W = 0, H = 0, parts = [], running = true, raf = 0, lastTs = 0;
 
     function make() {
+      var r = Math.random() * 1.6 + .9;
       return {
         x: Math.random() * W, y: Math.random() * H,
-        r: Math.random() * 1.7 + .6,
-        vy: -(Math.random() * .22 + .07), vx: (Math.random() - .5) * .12,
-        a: Math.random() * .45 + .18, tw: Math.random() * Math.PI * 2,
-        c: colors[(Math.random() * colors.length) | 0]
+        r: r,
+        vy: -(Math.random() * 20 + 9), vx: (Math.random() - .5) * 8,
+        swayAmp: Math.random() * 10 + 3, swayFreq: Math.random() * .8 + .4,
+        a: Math.random() * .45 + .26, tw: Math.random() * Math.PI * 2,
+        c: colors[(Math.random() * colors.length) | 0],
+        glow: r > 1.85
       };
     }
     function resize() {
@@ -39,19 +42,29 @@
       canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
       canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      var count = Math.max(24, Math.min(72, Math.round(W * H / 26000)));
+      var count = Math.max(28, Math.min(78, Math.round(W * H / 21000)));
       parts = [];
       for (var i = 0; i < count; i++) parts.push(make());
     }
-    function frame() {
+    function frame(ts) {
       if (!running) return;
+      var dt = lastTs ? Math.min(.05, (ts - lastTs) / 1000) : .016;
+      lastTs = ts || 0;
       ctx.clearRect(0, 0, W, H);
       for (var i = 0; i < parts.length; i++) {
         var p = parts[i];
-        p.y += p.vy; p.x += p.vx; p.tw += .02;
-        if (p.y < -12) { p.y = H + 12; p.x = Math.random() * W; }
-        if (p.x < -12) p.x = W + 12; else if (p.x > W + 12) p.x = -12;
-        var alpha = p.a * (.6 + .4 * Math.sin(p.tw));
+        p.tw += dt * 1.5;
+        p.y += p.vy * dt;
+        p.x += p.vx * dt + Math.sin(p.tw * p.swayFreq) * p.swayAmp * dt;
+        if (p.y < -14) { p.y = H + 14; p.x = Math.random() * W; }
+        if (p.x < -14) p.x = W + 14; else if (p.x > W + 14) p.x = -14;
+        var alpha = p.a * (.62 + .38 * Math.sin(p.tw));
+        if (p.glow) {
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r * 2.8, 0, 6.2832);
+          ctx.fillStyle = 'rgba(' + p.c + ',' + (alpha * .18).toFixed(3) + ')';
+          ctx.fill();
+        }
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, 6.2832);
         ctx.fillStyle = 'rgba(' + p.c + ',' + alpha.toFixed(3) + ')';
@@ -61,11 +74,11 @@
     }
     document.addEventListener('visibilitychange', function () {
       if (document.hidden) { running = false; window.cancelAnimationFrame(raf); }
-      else if (!running) { running = true; frame(); }
+      else if (!running) { running = true; lastTs = 0; raf = window.requestAnimationFrame(frame); }
     });
     window.addEventListener('resize', resize);
     resize();
-    frame();
+    raf = window.requestAnimationFrame(frame);
   }
   initBackground();
 
@@ -97,20 +110,24 @@
   var nav = $('#site-nav');
 
   function closeMenu() {
-    nav.classList.remove('is-open');
-    toggle.classList.remove('is-open');
-    toggle.setAttribute('aria-expanded', 'false');
+    if (nav) nav.classList.remove('is-open');
+    if (toggle) {
+      toggle.classList.remove('is-open');
+      toggle.setAttribute('aria-expanded', 'false');
+    }
   }
 
-  toggle.addEventListener('click', function () {
-    var open = nav.classList.toggle('is-open');
-    toggle.classList.toggle('is-open', open);
-    toggle.setAttribute('aria-expanded', String(open));
-  });
+  if (toggle && nav) {
+    toggle.addEventListener('click', function () {
+      var open = nav.classList.toggle('is-open');
+      toggle.classList.toggle('is-open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+    });
 
-  nav.addEventListener('click', function (event) {
-    if (event.target.closest('a')) closeMenu();
-  });
+    nav.addEventListener('click', function (event) {
+      if (event.target.closest('a')) closeMenu();
+    });
+  }
 
   /* ----- Шапка, кнопка наверх, прогресс ----- */
   var header = $('.site-header');
@@ -265,7 +282,9 @@
     'Модули': '<rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/>',
     'Команды': '<path d="m4 17 6-6-6-6"/><path d="M12 19h8"/>',
     'Интеграции': '<path d="M10 13.6a4 4 0 0 0 5.7 0l2.6-2.6a4 4 0 0 0-5.7-5.7l-1.3 1.3"/><path d="M14 10.4a4 4 0 0 0-5.7 0l-2.6 2.6a4 4 0 0 0 5.7 5.7l1.3-1.3"/>',
-    'Сообщения': '<path d="M20 14a3 3 0 0 1-3 3H9l-5 3V6a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3z"/>'
+    'Сообщения': '<path d="M20 14a3 3 0 0 1-3 3H9l-5 3V6a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3z"/>',
+    'Основы': '<path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/>',
+    'Справочник': '<path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m13 6-2 12"/>'
   };
   var CAT_FALLBACK = '<path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19"/>';
 
@@ -276,8 +295,21 @@
 
   function initDocs() {
     var shell = $('.docs-shell');
+    var docsSide = $('#docs-side');
     var sideNav = $('.docs-nav');
+    var scopeBox = $('#docs-scope');
+    var scopeTrigger = $('#docs-scope-trigger');
+    var scopeCurIco = $('#docs-scope-current-ico');
+    var scopeCurTitle = $('#docs-scope-current-title');
+    var scopeCurDesc = $('#docs-scope-current-desc');
+    var scopeBtns = $$('.docs-scope-btn');
     var tocList = $('#docs-toc-list');
+    var sideTocBox = $('#docs-side-toc');
+    var sideTocList = $('#docs-side-toc-list');
+    var drawerOpenBtn = $('#docs-drawer-open');
+    var drawerCloseBtn = $('#docs-drawer-close');
+    var drawerBackdrop = $('#docs-backdrop');
+    var drawerCurrent = $('#docs-drawer-current');
     var prevBtn = $('#doc-prev');
     var nextBtn = $('#doc-next');
     var search = $('#docs-search');
@@ -286,22 +318,78 @@
     var docs = $$('.doc');
     if (!sideNav || !docs.length) return;
     var activeDoc = docs[0];
+    var activeScope = 'minecraft';
 
-    /* Собираем группы из исходной разметки, затем строим сворачиваемые категории. */
-    var groups = [];
+    function openDrawer() {
+      if (!docsSide) return;
+      docsSide.classList.add('is-open');
+      if (drawerBackdrop) drawerBackdrop.hidden = false;
+      document.body.classList.add('is-drawer-open');
+      if (drawerOpenBtn) drawerOpenBtn.setAttribute('aria-expanded', 'true');
+    }
+
+    function closeDrawer() {
+      if (!docsSide) return;
+      docsSide.classList.remove('is-open');
+      if (drawerBackdrop) drawerBackdrop.hidden = true;
+      document.body.classList.remove('is-drawer-open');
+      if (drawerOpenBtn) drawerOpenBtn.setAttribute('aria-expanded', 'false');
+    }
+
+    if (drawerOpenBtn) drawerOpenBtn.addEventListener('click', openDrawer);
+    if (drawerCloseBtn) drawerCloseBtn.addEventListener('click', closeDrawer);
+    if (drawerBackdrop) drawerBackdrop.addEventListener('click', closeDrawer);
+    window.addEventListener('resize', function () {
+      if (appMode()) closeDrawer();
+    });
+
+    /* Собираем отдельные пункты и категории из исходной разметки. */
+    var entries = [];
     var cur = null;
     Array.prototype.slice.call(sideNav.children).forEach(function (el) {
-      if (el.classList.contains('docs-group')) { cur = { label: el.textContent.trim(), items: [] }; groups.push(cur); return; }
-      if (el.classList.contains('docs-link') && cur) {
-        cur.items.push({ doc: el.getAttribute('data-doc'), title: el.textContent.trim() });
+      if (el.classList.contains('docs-group')) {
+        cur = { type: 'group', label: el.textContent.trim(), scope: el.getAttribute('data-scope') || 'minecraft', items: [] };
+        entries.push(cur);
+        return;
+      }
+      if (el.classList.contains('docs-link')) {
+        var item = {
+          doc: el.getAttribute('data-doc'),
+          title: el.textContent.trim(),
+          scope: el.getAttribute('data-scope') || (cur ? cur.scope : 'minecraft'),
+          keywords: el.getAttribute('data-keywords') || '',
+          solo: el.classList.contains('docs-link-solo') || !cur
+        };
+        if (item.solo) {
+          cur = null;
+          entries.push({ type: 'solo', item: item });
+        } else {
+          cur.items.push(item);
+        }
       }
     });
-    groups.forEach(function (g) { if (g.label === 'Команды') { g.commands = true; } });
+    entries.forEach(function (entry) {
+      if (entry.type === 'group' && entry.label === 'Команды') entry.commands = true;
+    });
 
     sideNav.textContent = '';
-    groups.forEach(function (g) {
+    entries.forEach(function (entry) {
+      if (entry.type === 'solo') {
+        var solo = document.createElement('button');
+        solo.type = 'button';
+        solo.className = 'docs-link docs-link-solo';
+        solo.setAttribute('data-doc', entry.item.doc);
+        solo.setAttribute('data-scope', entry.item.scope);
+        if (entry.item.keywords) solo.setAttribute('data-keywords', entry.item.keywords);
+        solo.innerHTML = catIcon(entry.item.title) + '<span>' + entry.item.title + '</span>';
+        sideNav.appendChild(solo);
+        return;
+      }
+
+      var g = entry;
       var cat = document.createElement('div');
       cat.className = 'docs-cat';
+      cat.setAttribute('data-scope', g.scope);
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'docs-cat-toggle';
@@ -318,6 +406,8 @@
         b.type = 'button';
         b.className = 'docs-link';
         b.setAttribute('data-doc', it.doc);
+        b.setAttribute('data-scope', it.scope);
+        if (it.keywords) b.setAttribute('data-keywords', it.keywords);
         b.innerHTML = '<span>' + it.title + '</span>';
         inner.appendChild(b);
       });
@@ -327,6 +417,7 @@
           b.type = 'button';
           b.className = 'docs-link docs-cmd';
           b.setAttribute('data-doc', c[1]);
+          b.setAttribute('data-scope', g.scope);
           if (c[2]) b.setAttribute('data-anchor', c[2]);
           b.title = c[3];
           b.innerHTML = '<span>/' + c[0] + '</span>';
@@ -345,8 +436,30 @@
     });
 
     var docLinks = $$('.docs-link', sideNav);
-    var pagerOrder = [];
-    docLinks.forEach(function (l) { var d = l.getAttribute('data-doc'); if (pagerOrder.indexOf(d) === -1) pagerOrder.push(d); });
+    var docScopeMap = {};
+    var scopeFirstDoc = {};
+    docLinks.forEach(function (l) {
+      var d = l.getAttribute('data-doc');
+      var s = l.getAttribute('data-scope') || 'minecraft';
+      if (!docScopeMap[d]) docScopeMap[d] = s;
+      if (!scopeFirstDoc[s]) scopeFirstDoc[s] = d;
+    });
+    if ($('#doc-start')) scopeFirstDoc.minecraft = 'start';
+    docs.forEach(function (doc) {
+      var d = doc.id.slice(4);
+      var s = doc.getAttribute('data-scope') || docScopeMap[d] || 'minecraft';
+      docScopeMap[d] = s;
+    });
+
+    function getPagerOrder(scope) {
+      var order = [];
+      docLinks.forEach(function (l) {
+        if ((l.getAttribute('data-scope') || 'minecraft') !== scope) return;
+        var d = l.getAttribute('data-doc');
+        if (order.indexOf(d) === -1) order.push(d);
+      });
+      return order;
+    }
 
     function pageTop(el) {
       var top = 0;
@@ -360,12 +473,13 @@
         var top = el.getBoundingClientRect().top - docsMain.getBoundingClientRect().top + docsMain.scrollTop - 18;
         docsMain.scrollTo({ top: top, behavior: b });
       } else {
-        window.scrollTo({ top: pageTop(el) - 84, behavior: b });
+        window.scrollTo({ top: pageTop(el) - 138, behavior: b });
       }
     }
 
     function buildToc() {
       tocList.textContent = '';
+      if (sideTocList) sideTocList.textContent = '';
       $$('h3[id]', activeDoc).forEach(function (heading) {
         var li = document.createElement('li');
         var a = document.createElement('a');
@@ -373,18 +487,20 @@
         a.textContent = heading.textContent;
         li.appendChild(a);
         tocList.appendChild(li);
+        if (sideTocList) sideTocList.appendChild(li.cloneNode(true));
       });
       markToc();
       /* У командных разделов нет подразделов: панель остаётся без заголовка списка. */
       var tocBox = $('.docs-toc');
       if (tocBox) tocBox.classList.toggle('no-headings', !tocList.children.length);
+      if (sideTocBox) sideTocBox.hidden = !tocList.children.length;
     }
 
     markToc = function () {
-      var links = $$('a', tocList);
+      var links = $$('a', tocList).concat(sideTocList ? $$('a', sideTocList) : []);
       if (!links.length) return;
       var base = appMode() ? docsMain.getBoundingClientRect().top : 0;
-      var threshold = appMode() ? 24 : 140;
+      var threshold = appMode() ? 24 : 160;
       var currentId = links[0].getAttribute('href').slice(1);
       $$('h3[id]', activeDoc).forEach(function (heading) {
         if (heading.getBoundingClientRect().top - base <= threshold) currentId = heading.id;
@@ -394,15 +510,19 @@
       });
     };
 
-    tocList.addEventListener('click', function (event) {
+    function onTocClick(event) {
       var a = event.target.closest('a');
       if (!a) return;
       event.preventDefault();
       var el = document.getElementById(a.getAttribute('href').slice(1));
       if (!el) return;
+      closeDrawer();
       scrollToHeading(el, 'smooth');
       history.replaceState(null, '', a.getAttribute('href'));
-    });
+    }
+
+    tocList.addEventListener('click', onTocClick);
+    if (sideTocList) sideTocList.addEventListener('click', onTocClick);
 
     function setPager(btn, docId) {
       var title = $('.pager-title', btn);
@@ -417,11 +537,44 @@
       desc.textContent = d.length > 110 ? d.slice(0, 107).trim() + '…' : d;
     }
 
+    function setScopeOpen(open) {
+      if (!scopeBox || !scopeTrigger) return;
+      scopeBox.classList.toggle('is-open', open);
+      scopeTrigger.setAttribute('aria-expanded', String(open));
+    }
+
+    function applyScopeUi(scope) {
+      activeScope = scope;
+      var activeBtn = null;
+      scopeBtns.forEach(function (btn) {
+        var on = btn.getAttribute('data-scope') === scope;
+        btn.classList.toggle('is-active', on);
+        btn.setAttribute('aria-pressed', String(on));
+        if (on) activeBtn = btn;
+      });
+      if (activeBtn) {
+        var btnIco = $('.docs-scope-ico', activeBtn);
+        var btnTitle = $('.docs-scope-text strong', activeBtn);
+        var btnDesc = $('.docs-scope-text span', activeBtn);
+        if (scopeCurIco && btnIco) scopeCurIco.innerHTML = btnIco.innerHTML;
+        if (scopeCurTitle && btnTitle) scopeCurTitle.textContent = btnTitle.textContent;
+        if (scopeCurDesc && btnDesc) scopeCurDesc.textContent = btnDesc.textContent;
+      }
+      if (search && search.placeholder) {
+        search.placeholder = scope === 'api' ? 'Поиск по API' : 'Поиск';
+      }
+      filterDocs();
+    }
+
     function openDoc(id, anchorId, push) {
       var doc = $('#doc-' + id);
       if (!doc) return;
+      var targetScope = docScopeMap[id] || 'minecraft';
+      if (targetScope !== activeScope) applyScopeUi(targetScope);
       activeDoc = doc;
       docs.forEach(function (item) { item.classList.toggle('is-active', item === doc); });
+      var h2 = $('h2', doc);
+      if (drawerCurrent) drawerCurrent.textContent = h2 ? h2.textContent : id;
       var link = null;
       if (anchorId) link = docLinks.filter(function (l) { return l.getAttribute('data-doc') === id && l.getAttribute('data-anchor') === anchorId; })[0];
       if (!link) link = docLinks.filter(function (l) { return l.getAttribute('data-doc') === id; })[0];
@@ -435,6 +588,7 @@
         }
         if (appMode()) link.scrollIntoView({ block: 'nearest' });
       }
+      var pagerOrder = getPagerOrder(activeScope);
       var idx = pagerOrder.indexOf(id);
       setPager(prevBtn, idx > 0 ? pagerOrder[idx - 1] : null);
       setPager(nextBtn, idx > -1 && idx < pagerOrder.length - 1 ? pagerOrder[idx + 1] : null);
@@ -444,6 +598,7 @@
 
     function goDoc(id, anchorId) {
       openDoc(id, anchorId, true);
+      closeDrawer();
       var anchorEl = anchorId ? document.getElementById(anchorId) : null;
       if (appMode()) {
         if (anchorEl) scrollToHeading(anchorEl, 'smooth');
@@ -451,10 +606,39 @@
       } else if (anchorEl) {
         scrollToHeading(anchorEl, 'smooth');
       } else {
-        var top = pageTop(shell) - 84;
-        if (window.scrollY > top) window.scrollTo({ top: top, behavior: reduced ? 'auto' : 'smooth' });
+        var top = pageTop(docsMain) - 134;
+        if (window.scrollY > top) window.scrollTo({ top: Math.max(0, top), behavior: reduced ? 'auto' : 'smooth' });
       }
     }
+
+    if (scopeTrigger && scopeBox) {
+      scopeTrigger.addEventListener('click', function () {
+        setScopeOpen(!scopeBox.classList.contains('is-open'));
+      });
+      document.addEventListener('click', function (event) {
+        if (scopeBox.classList.contains('is-open') && !scopeBox.contains(event.target)) {
+          setScopeOpen(false);
+        }
+      });
+    }
+
+    scopeBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var nextScope = btn.getAttribute('data-scope') || 'minecraft';
+        setScopeOpen(false);
+        if (nextScope === activeScope) return;
+        if (search && search.value) search.value = '';
+        applyScopeUi(nextScope);
+        var currentId = activeDoc.id.slice(4);
+        if ((docScopeMap[currentId] || 'minecraft') !== nextScope) {
+          var firstId = scopeFirstDoc[nextScope] || getPagerOrder(nextScope)[0];
+          if (firstId) {
+            openDoc(firstId, null, true);
+            if (appMode()) docsMain.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+          }
+        }
+      });
+    });
 
     docLinks.forEach(function (link) {
       link.addEventListener('click', function () {
@@ -475,10 +659,12 @@
     });
 
     prevBtn.addEventListener('click', function () {
+      var pagerOrder = getPagerOrder(activeScope);
       var idx = pagerOrder.indexOf(activeDoc.id.slice(4));
       if (idx > 0) goDoc(pagerOrder[idx - 1], null);
     });
     nextBtn.addEventListener('click', function () {
+      var pagerOrder = getPagerOrder(activeScope);
       var idx = pagerOrder.indexOf(activeDoc.id.slice(4));
       if (idx > -1 && idx < pagerOrder.length - 1) goDoc(pagerOrder[idx + 1], null);
     });
@@ -486,11 +672,22 @@
     function filterDocs() {
       var query = search.value.trim().toLowerCase();
       var visible = 0;
+
+      $$('.docs-link-solo', sideNav).forEach(function (l) {
+        var inScope = (l.getAttribute('data-scope') || 'minecraft') === activeScope;
+        var hay = (l.textContent + ' ' + (l.title || '') + ' ' + (l.getAttribute('data-keywords') || '')).toLowerCase();
+        var show = inScope && (!query || hay.indexOf(query) !== -1);
+        l.hidden = !show;
+        if (show) visible++;
+      });
+
       $$('.docs-cat', sideNav).forEach(function (cat) {
+        var inScope = (cat.getAttribute('data-scope') || 'minecraft') === activeScope;
+        if (!inScope) { cat.hidden = true; return; }
         var links = $$('.docs-link', cat);
         var vis = 0;
         links.forEach(function (l) {
-          var hay = (l.textContent + ' ' + (l.title || '')).toLowerCase();
+          var hay = (l.textContent + ' ' + (l.title || '') + ' ' + (l.getAttribute('data-keywords') || '')).toLowerCase();
           var show = !query || hay.indexOf(query) !== -1;
           l.hidden = !show;
           if (show) vis++;
@@ -512,7 +709,9 @@
     search.addEventListener('input', filterDocs);
     search.addEventListener('keydown', function (event) {
       if (event.key === 'Enter') {
-        var first = docLinks.filter(function (link) { return !link.hidden; })[0];
+        var first = docLinks.filter(function (link) {
+          return !link.hidden && (link.getAttribute('data-scope') || 'minecraft') === activeScope;
+        })[0];
         if (first) goDoc(first.getAttribute('data-doc'), first.getAttribute('data-anchor') || null);
       }
       if (event.key === 'Escape') { search.value = ''; filterDocs(); search.blur(); }
@@ -521,14 +720,17 @@
     document.addEventListener('keydown', function (event) {
       if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'f') {
         event.preventDefault();
+        if (!appMode()) openDrawer();
         search.focus();
         search.select();
       }
-      if (event.key === 'Escape') closeMenu();
+      if (event.key === 'Escape') { closeMenu(); closeDrawer(); setScopeOpen(false); }
     });
 
+    applyScopeUi(activeScope);
+
     var hash = window.location.hash;
-    var defaultId = $('#doc-start') ? 'start' : pagerOrder[0];
+    var defaultId = scopeFirstDoc[activeScope] || getPagerOrder(activeScope)[0];
     /* Старые ссылки вида #cmd-ban (без doc-) тоже открывают раздел о команде. */
     if (hash.length > 1 && hash.indexOf('#doc-') !== 0
         && !document.getElementById(hash.slice(1)) && $('#doc-' + hash.slice(1))) {
@@ -1062,7 +1264,25 @@
     var membersEl = $('#discord-members');
     var icon = $('#discord-icon');
     var avatar = $('.discord-avatar', widget);
+    var copyBtn = $('#discord-copy-invite', widget);
     if (icon && avatar) icon.addEventListener('error', function () { avatar.classList.add('is-fallback'); });
+    if (copyBtn) {
+      var copyLabel = $('span', copyBtn);
+      var originalLabel = copyLabel ? copyLabel.textContent : '';
+      var copyTimer = null;
+      copyBtn.addEventListener('click', function () {
+        var invite = copyBtn.getAttribute('data-invite') || 'https://discord.gg/3KHgzWhAN9';
+        copyText(invite).then(function () {
+          if (copyTimer) window.clearTimeout(copyTimer);
+          copyBtn.classList.add('is-copied');
+          if (copyLabel) copyLabel.textContent = 'Инвайт скопирован';
+          copyTimer = window.setTimeout(function () {
+            copyBtn.classList.remove('is-copied');
+            if (copyLabel) copyLabel.textContent = originalLabel;
+          }, 1600);
+        }).catch(function () {});
+      });
+    }
 
     var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
     var timer = controller ? window.setTimeout(function () { controller.abort(); }, 7000) : null;
@@ -1240,8 +1460,7 @@
   });
 
   /* ----- Копирование примеров ----- */
-  function copyText(text) {
-    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+  function copyFallback(text) {
     return new Promise(function (resolve, reject) {
       var area = document.createElement('textarea');
       area.value = text;
@@ -1257,6 +1476,15 @@
       }
       document.body.removeChild(area);
     });
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).catch(function () {
+        return copyFallback(text);
+      });
+    }
+    return copyFallback(text);
   }
 
   $$('.copy-btn').forEach(function (btn) {

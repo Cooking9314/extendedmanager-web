@@ -175,7 +175,7 @@
           <a class="feature-card" href="docs.html#doc-api">
             <span class="icon-badge"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></svg></span>
             <h3>API для аддонов</h3>
-            <p>Java слой <code>ru.extendedmanager.api</code>: четырнадцать сервисов, двенадцать событий плагина и свои <code>%em_*%</code> с командами. Пришёл на смену HTTP API в 0.15.1.</p>
+            <p>Java слой <code>ru.extendedmanager.api</code>: четырнадцать сервисов, двенадцать событий плагина и свои <code>%em_*%</code> с командами.</p>
             <span class="feature-more">В документацию<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
           </a>
         </div>
@@ -252,7 +252,7 @@
           <h2><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></svg>Java API <span class="accent">для аддонов</span></h2>
           <p>
             Пакет <code>ru.extendedmanager.api</code> открыт сторонним плагинам
-            с 0.15.1, когда HTTP API и приложение управления ушли из сборки.
+            с версии 0.15.1.
             Фасад <code>ExtendedManagerApi</code> даёт игроков, аккаунты и SID,
             наказания, чат и рассылки, статусы, снимки инвентаря, время в игре,
             Discord и перезапуск. Каждый метод ведёт тот же менеджер плагина, что
@@ -387,25 +387,68 @@
     <div class="container">
       <div class="discord-widget reveal" id="discord-widget">
         <div class="discord-glow" aria-hidden="true"></div>
-        <div class="discord-main">
-          <span class="discord-avatar">
-            <img id="discord-icon" src="https://cdn.discordapp.com/icons/1567738200682668113/7ede47107504a44de4344b35b71c6245.png?size=256" alt="Аватар сервера Sunrise Studios" width="66" height="66" loading="lazy" decoding="async" referrerpolicy="no-referrer">
-            <svg class="discord-avatar-fallback" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
-          </span>
-          <div class="discord-info">
-            <p class="discord-eyebrow"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Discord сообщества</p>
-            <h2 class="discord-name" id="discord-name">Sunrise Studios</h2>
-            <p class="discord-desc">Поддержка, анонсы релизов и обсуждение настроек. Заходите, задавайте вопросы и делитесь своими сборками серверов.</p>
-            <div class="discord-stats">
-              <span class="discord-stat"><i class="discord-dot" aria-hidden="true"></i><strong id="discord-online">2</strong>&nbsp;онлайн</span>
-              <span class="discord-stat"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><strong id="discord-members">9</strong>&nbsp;участников</span>
+        <div class="discord-layout">
+          <div class="discord-identity">
+            <p class="discord-eyebrow">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.27 5.33C17.94 4.71 16.5 4.26 15 4a.09.09 0 0 0-.07.03c-.18.33-.39.76-.53 1.09a16.09 16.09 0 0 0-4.8 0c-.14-.34-.35-.76-.54-1.09-.01-.02-.04-.03-.07-.03-1.5.26-2.93.71-4.27 1.33-.01 0-.02.01-.03.02-2.72 4.07-3.47 8.03-3.1 11.95 0 .02.01.04.03.05 1.8 1.32 3.53 2.12 5.24 2.65.03.01.06 0 .07-.02.4-.55.76-1.13 1.07-1.74.02-.04 0-.08-.04-.09-.57-.22-1.11-.48-1.64-.78-.04-.02-.04-.08-.01-.11.11-.08.22-.17.33-.25.02-.02.05-.02.07-.01 3.44 1.57 7.15 1.57 10.55 0 .02-.01.05-.01.07.01.11.09.22.17.33.26.04.03.04.09-.01.11-.52.31-1.07.56-1.64.78-.04.01-.05.06-.04.09.32.61.68 1.19 1.07 1.74.03.01.06.02.09.01 1.72-.53 3.45-1.33 5.25-2.65.02-.01.03-.03.03-.05.44-4.53-.73-8.46-3.1-11.95-.01-.01-.02-.02-.04-.02zM8.52 14.91c-1.03 0-1.89-.95-1.89-2.12s.84-2.12 1.89-2.12c1.06 0 1.9.96 1.89 2.12 0 1.17-.84 2.12-1.89 2.12zm6.97 0c-1.03 0-1.89-.95-1.89-2.12s.84-2.12 1.89-2.12c1.06 0 1.9.96 1.89 2.12 0 1.17-.83 2.12-1.89 2.12z" fill="currentColor" stroke="none"/></svg>
+              Discord сообщества
+            </p>
+            <div class="discord-profile">
+              <span class="discord-avatar">
+                <img id="discord-icon" src="https://cdn.discordapp.com/icons/1567738200682668113/7ede47107504a44de4344b35b71c6245.png?size=256" alt="Аватар сервера Sunrise Studios" width="72" height="72" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+                <svg class="discord-avatar-fallback" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+              </span>
+              <div class="discord-title-group">
+                <h2 class="discord-name" id="discord-name">Sunrise Studios</h2>
+                <div class="discord-stats">
+                  <span class="discord-stat is-online"><i class="discord-dot" aria-hidden="true"></i><strong id="discord-online">2</strong>&nbsp;онлайн</span>
+                  <span class="discord-stat"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><strong id="discord-members">9</strong>&nbsp;участников</span>
+                </div>
+              </div>
+            </div>
+            <p class="discord-desc">Поддержка по настройке плагина, анонсы свежих сборок и обсуждение идей. Заходите, задавайте вопросы о модулях, прокси или API и делитесь своими сборками серверов.</p>
+            <div class="discord-actions">
+              <a class="btn discord-btn" href="https://discord.gg/3KHgzWhAN9" target="_blank" rel="noopener noreferrer">
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+                Присоединиться
+              </a>
+              <button class="btn discord-copy" id="discord-copy-invite" type="button" data-invite="https://discord.gg/3KHgzWhAN9">
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                <span>discord.gg/3KHgzWhAN9</span>
+              </button>
             </div>
           </div>
+
+          <div class="discord-board" aria-label="Разделы сервера Discord">
+            <div class="discord-board-head">
+              <span class="discord-board-title">Что внутри сервера</span>
+              <span class="discord-board-badge">3KHgzWhAN9</span>
+            </div>
+            <ul class="discord-channels">
+              <li class="discord-channel">
+                <span class="discord-ch-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></span>
+                <div>
+                  <strong># анонсы-релизов</strong>
+                  <span>выход новых версий, патчи 26.2 и 26.3, заметки к сборкам</span>
+                </div>
+              </li>
+              <li class="discord-channel">
+                <span class="discord-ch-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.2 9.3a2.9 2.9 0 0 1 5.6 1c0 1.9-2.8 2.4-2.8 4"/><path d="M12 17.4h.01"/></svg></span>
+                <div>
+                  <strong># помощь-и-настройка</strong>
+                  <span>вопросы по YAML-конфигам, Velocity, базам данных и правам</span>
+                </div>
+              </li>
+              <li class="discord-channel">
+                <span class="discord-ch-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></svg></span>
+                <div>
+                  <strong># идеи-и-аддоны</strong>
+                  <span>предложения по новым модулям и обсуждение Java API</span>
+                </div>
+              </li>
+            </ul>
+          </div>
         </div>
-        <a class="btn discord-btn" href="https://discord.gg/3KHgzWhAN9" target="_blank" rel="noopener noreferrer">
-          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
-          Присоединиться
-        </a>
       </div>
     </div>
   </section>
@@ -430,6 +473,7 @@
         <p class="muted small">Sunrise Studios</p>
       </div>
     </div>
+    <p class="footer-copy muted small">© Sunrise Studios. 2026</p>
   </div>
   <div class="container footer-legal">
     <p>Не является официальным продуктом Minecraft. Не одобрено и не связано с Mojang или Microsoft.</p>
@@ -439,6 +483,13 @@
 <button class="to-top" type="button" aria-label="Наверх">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V6m-6 6 6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
 </button>
+
+<nav class="mobile-dock" aria-label="Разделы сайта">
+  <a href="index.html" class="is-active" aria-current="page"><svg class="dock-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>Главная</span></a>
+  <a href="docs.html"><svg class="dock-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg><span>Доки</span></a>
+  <a href="updates.html"><svg class="dock-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg><span>Релизы</span></a>
+  <a href="roadmap.html"><svg class="dock-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14"/><path d="M8 8h8"/><path d="M8 12h8"/><path d="M8 16h5"/></svg><span>План</span><em class="dock-badge" aria-label="Скоро">Скоро</em></a>
+</nav>
 
 </body>
 </html>
