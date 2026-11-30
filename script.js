@@ -284,7 +284,10 @@
     'Интеграции': '<path d="M10 13.6a4 4 0 0 0 5.7 0l2.6-2.6a4 4 0 0 0-5.7-5.7l-1.3 1.3"/><path d="M14 10.4a4 4 0 0 0-5.7 0l-2.6 2.6a4 4 0 0 0 5.7 5.7l1.3-1.3"/>',
     'Сообщения': '<path d="M20 14a3 3 0 0 1-3 3H9l-5 3V6a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3z"/>',
     'Основы': '<path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/>',
-    'Справочник': '<path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m13 6-2 12"/>'
+    'Справочник': '<path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m13 6-2 12"/>',
+    'Принцип работы': '<path d="M8 4H6a2 2 0 0 0-2 2v3a2 2 0 0 1-2 2 2 2 0 0 1 2 2v3a2 2 0 0 0 2 2h2"/><path d="M16 4h2a2 2 0 0 1 2 2v3a2 2 0 0 0 2 2 2 2 0 0 0-2 2v3a2 2 0 0 1-2 2h-2"/>',
+    'Ключи реестра': '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h4"/><path d="M15 10h2"/><path d="M7 14h10"/>',
+    'Токены сообщений': '<path d="M4 6h16"/><path d="M4 12h11"/><path d="M4 18h8"/><circle cx="18.5" cy="15.5" r="2.5"/>'
   };
   var CAT_FALLBACK = '<path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19"/>';
 
@@ -355,8 +358,9 @@
       if (el.classList.contains('docs-link')) {
         var item = {
           doc: el.getAttribute('data-doc'),
-          title: el.textContent.trim(),
+          anchor: el.getAttribute('data-anchor') || '',
           scope: el.getAttribute('data-scope') || (cur ? cur.scope : 'minecraft'),
+          title: el.textContent.trim(),
           keywords: el.getAttribute('data-keywords') || '',
           solo: el.classList.contains('docs-link-solo') || !cur
         };
@@ -380,6 +384,7 @@
         solo.className = 'docs-link docs-link-solo';
         solo.setAttribute('data-doc', entry.item.doc);
         solo.setAttribute('data-scope', entry.item.scope);
+        if (entry.item.anchor) solo.setAttribute('data-anchor', entry.item.anchor);
         if (entry.item.keywords) solo.setAttribute('data-keywords', entry.item.keywords);
         solo.innerHTML = catIcon(entry.item.title) + '<span>' + entry.item.title + '</span>';
         sideNav.appendChild(solo);
@@ -407,6 +412,7 @@
         b.className = 'docs-link';
         b.setAttribute('data-doc', it.doc);
         b.setAttribute('data-scope', it.scope);
+        if (it.anchor) b.setAttribute('data-anchor', it.anchor);
         if (it.keywords) b.setAttribute('data-keywords', it.keywords);
         b.innerHTML = '<span>' + it.title + '</span>';
         inner.appendChild(b);
@@ -445,6 +451,8 @@
       if (!scopeFirstDoc[s]) scopeFirstDoc[s] = d;
     });
     if ($('#doc-start')) scopeFirstDoc.minecraft = 'start';
+    if ($('#doc-placeholders')) scopeFirstDoc.placeholders = 'placeholders';
+    if ($('#doc-api')) scopeFirstDoc.api = 'api';
     docs.forEach(function (doc) {
       var d = doc.id.slice(4);
       var s = doc.getAttribute('data-scope') || docScopeMap[d] || 'minecraft';
@@ -560,8 +568,10 @@
         if (scopeCurTitle && btnTitle) scopeCurTitle.textContent = btnTitle.textContent;
         if (scopeCurDesc && btnDesc) scopeCurDesc.textContent = btnDesc.textContent;
       }
-      if (search && search.placeholder) {
-        search.placeholder = scope === 'api' ? 'Поиск по API' : 'Поиск';
+      if (search && search.placeholder !== undefined) {
+        search.placeholder = scope === 'api'
+          ? 'Поиск по API'
+          : (scope === 'placeholders' ? 'Поиск по Placeholders' : 'Поиск');
       }
       filterDocs();
     }
@@ -655,7 +665,7 @@
       var owner = target.closest('.doc');
       if (!owner) return;
       event.preventDefault();
-      goDoc(owner.id.slice(4), target.id);
+      goDoc(owner.id.slice(4), target === owner ? null : target.id);
     });
 
     prevBtn.addEventListener('click', function () {
@@ -773,20 +783,51 @@
 
   function initUpdates() {
     var rail = $('#release-rail');
+    var sideBox = $('#updates-side');
+    var drawerOpenBtn = $('#updates-drawer-open');
+    var drawerCloseBtn = $('#updates-drawer-close');
+    var drawerBackdrop = $('#updates-backdrop');
+    var drawerCurrent = $('#updates-drawer-current');
     var releases = $$('.release');
     if (!releases.length) return;
 
     var kindBtns = $$('.kind-btn');
     var catBtns = $$('.cat-btn');
+    var statusRow = $('#updates-status');
     var note = $('#updates-filter-note');
     var empty = $('#updates-empty');
     var search = $('#updates-search');
     var clearBtn = $('#updates-clear');
     var resetBtn = $('#updates-reset');
+    var resetInlineBtn = $('#updates-reset-inline');
+    var toggleAllBtn = $('#updates-toggle-all');
     var KEEP_OPEN = 5;
     var FOLD_ITEMS = 6;
     var expanded = false;
     var openCards = {};
+
+    function openUpdatesDrawer() {
+      if (!sideBox) return;
+      sideBox.classList.add('is-open');
+      if (drawerBackdrop) drawerBackdrop.hidden = false;
+      document.body.classList.add('is-drawer-open');
+      if (drawerOpenBtn) drawerOpenBtn.setAttribute('aria-expanded', 'true');
+    }
+
+    function closeUpdatesDrawer() {
+      if (!sideBox) return;
+      sideBox.classList.remove('is-open');
+      if (drawerBackdrop) drawerBackdrop.hidden = true;
+      document.body.classList.remove('is-drawer-open');
+      if (drawerOpenBtn) drawerOpenBtn.setAttribute('aria-expanded', 'false');
+    }
+
+    if (drawerOpenBtn) drawerOpenBtn.addEventListener('click', openUpdatesDrawer);
+    if (drawerCloseBtn) drawerCloseBtn.addEventListener('click', closeUpdatesDrawer);
+    if (drawerBackdrop) drawerBackdrop.addEventListener('click', closeUpdatesDrawer);
+    window.addEventListener('resize', function () {
+      if (window.innerWidth > 960) closeUpdatesDrawer();
+    });
 
     function plural(n, one, few, many) {
       var m10 = n % 10, m100 = n % 100;
@@ -837,21 +878,23 @@
         });
       });
 
+      var ver = head ? $('.release-version', head) : null;
+      var verText = ver ? ver.textContent.trim() : '';
       var link = rail ? $('.rail-link[href="#' + r.id + '"]', rail) : null;
       if (link) {
         link.setAttribute('data-cat', cat);
         if (nameText) link.setAttribute('data-name', nameText);
         if (time) link.title = time.textContent.trim() + ' · ' + CAT_LABEL[cat] + (nameText ? ' · «' + nameText + '»' : '');
+        link.innerHTML = '<span class="rl-ver">' + verText + '</span>' +
+          (nameText ? '<span class="rl-name">' + nameText + '</span>' : (time ? '<span class="rl-date">' + time.textContent.trim().replace(' 2026', '') + '</span>' : ''));
       }
 
-      if (!head || !card || !list) return;
+      if (!head || !card || !list || !ver) return;
 
-      /* Шапка карточки: слева номер и категория, справа дата и счётчики по типам */
-      var ver = $('.release-version', head);
+      /* Чистая шапка карточки без пилюль и водяных знаков */
       var badge = $('.release-badge', head);
       var tags = $('.release-tags', card);
       var noteEl = $('.release-note', card);
-      if (!ver) return;
 
       var meta = document.createElement('div');
       meta.className = 'release-meta';
@@ -863,9 +906,21 @@
         meta.appendChild(s);
       });
 
+      var infoLine = document.createElement('div');
+      infoLine.className = 'release-subline';
       var chip = document.createElement('span');
       chip.className = 'rel-cat cat-' + cat;
       chip.textContent = CAT_LABEL[cat];
+      infoLine.appendChild(chip);
+      if (time) {
+        var sep = document.createElement('span');
+        sep.className = 'rel-sep';
+        sep.setAttribute('aria-hidden', 'true');
+        sep.textContent = '·';
+        infoLine.appendChild(sep);
+        infoLine.appendChild(time);
+      }
+      if (badge) infoLine.appendChild(badge);
 
       var top = document.createElement('div');
       top.className = 'release-top';
@@ -875,21 +930,12 @@
       right.className = 'release-side';
 
       left.appendChild(ver);
-      left.appendChild(chip);
-      if (badge) left.appendChild(badge);
-      if (time) right.appendChild(time);
+      left.appendChild(infoLine);
       right.appendChild(meta);
       top.appendChild(left);
       top.appendChild(right);
 
       card.textContent = '';
-      if (nameText || cat === 'major') {
-        var mark = document.createElement('span');
-        mark.className = 'release-mark';
-        mark.setAttribute('aria-hidden', 'true');
-        mark.textContent = ver.textContent.trim();
-        card.appendChild(mark);
-      }
       card.appendChild(top);
       if (nameEl) card.appendChild(nameEl);
       if (noteEl) card.appendChild(noteEl);
@@ -996,15 +1042,34 @@
         expandBtn.classList.toggle('is-open', expanded);
         expandBtn.textContent = expanded ? 'Свернуть старые версии' : 'Показать старые версии (' + oldTotal + ')';
       }
+      if (toggleAllBtn) {
+        toggleAllBtn.hidden = !plain || releases.length <= KEEP_OPEN;
+        toggleAllBtn.classList.toggle('is-open', expanded);
+        toggleAllBtn.textContent = expanded ? 'Свернуть к свежим' : 'Показать все ' + releases.length;
+      }
       if (clearBtn) clearBtn.hidden = !query;
       if (empty) empty.hidden = shownReleases !== 0;
-      if (!note) return;
-      if (plain) { note.hidden = true; return; }
-      var where = shownReleases + ' ' + plural(shownReleases, 'релизе', 'релизах', 'релизах');
-      note.textContent = (query
-        ? 'Совпадений: ' + shownItems + ' в ' + where + '.'
-        : 'Показано изменений: ' + shownItems + ' в ' + where + '.') +
-        (cat === 'all' ? '' : ' Категория: ' + CAT_LABEL[cat].toLowerCase() + '.');
+      if (statusRow) statusRow.hidden = plain;
+      if (note) {
+        if (plain) note.textContent = '';
+        else {
+          var where = shownReleases + ' ' + plural(shownReleases, 'релизе', 'релизах', 'релизах');
+          note.textContent = (query
+            ? 'Совпадений: ' + shownItems + ' в ' + where + '.'
+            : 'Показано изменений: ' + shownItems + ' в ' + where + '.') +
+            (cat === 'all' ? '' : ' Категория: ' + CAT_LABEL[cat].toLowerCase() + '.');
+        }
+      }
+      if (markRail) markRail();
+    }
+
+    function resetFilters() {
+      if (search) search.value = '';
+      kindBtns.forEach(function (o, i) { o.classList.toggle('is-active', i === 0); });
+      catBtns.forEach(function (o, i) { o.classList.toggle('is-active', i === 0); });
+      expanded = false;
+      openCards = {};
+      applyFilter();
     }
 
     catBtns.forEach(function (b) {
@@ -1026,6 +1091,12 @@
       });
     });
 
+    if (toggleAllBtn) {
+      toggleAllBtn.addEventListener('click', function () {
+        expanded = !expanded;
+        applyFilter();
+      });
+    }
     if (search) {
       search.addEventListener('input', applyFilter);
       search.addEventListener('keydown', function (event) {
@@ -1043,17 +1114,10 @@
         applyFilter();
       });
     }
-    if (resetBtn) {
-      resetBtn.addEventListener('click', function () {
-        if (search) search.value = '';
-        kindBtns.forEach(function (o, i) { o.classList.toggle('is-active', i === 0); });
-        catBtns.forEach(function (o, i) { o.classList.toggle('is-active', i === 0); });
-        expanded = false;
-        openCards = {};
-        applyFilter();
-      });
-    }
+    if (resetBtn) resetBtn.addEventListener('click', resetFilters);
+    if (resetInlineBtn) resetInlineBtn.addEventListener('click', resetFilters);
     document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape') closeUpdatesDrawer();
       if (!search || !(event.ctrlKey || event.metaKey)) return;
       if (event.key.toLowerCase() !== 'f') return;
       event.preventDefault();
@@ -1072,7 +1136,7 @@
       }
     }
 
-    /* Прогресс чтения: по шкале релизов и по панели версий */
+    /* Прогресс чтения: по шкале релизов и по боковой панели версий */
     var fill = $('.timeline-progress i');
     var railFill = $('.rail-progress i');
     var timeline = $('.timeline');
@@ -1091,10 +1155,7 @@
 
     if (!rail) { markTimeline(); return; }
     var links = $$('.rail-link', rail);
-    var box = $('.rail-links', rail);
     var readout = $('#rail-current');
-    var prevBtn = $('[data-rail-prev]', rail);
-    var nextBtn = $('[data-rail-next]', rail);
     var lastActive = null;
 
     links.forEach(function (a) {
@@ -1102,62 +1163,51 @@
         var el = document.getElementById(a.getAttribute('href').slice(1));
         if (!el) return;
         event.preventDefault();
+        closeUpdatesDrawer();
         if (!el.offsetParent && !expanded) expanded = true;
         openCards[el.id] = true;
         applyFilter();
-        var top = el.getBoundingClientRect().top + window.scrollY - 150;
-        window.scrollTo({ top: top, behavior: reduced ? 'auto' : 'smooth' });
+        var offset = window.innerWidth <= 960 ? 132 : 84;
+        var top = el.getBoundingClientRect().top + window.scrollY - offset;
+        window.scrollTo({ top: Math.max(0, top), behavior: reduced ? 'auto' : 'smooth' });
         history.replaceState(null, '', a.getAttribute('href'));
       });
     });
-
-    function railEdges() {
-      if (!box || !prevBtn || !nextBtn) return;
-      prevBtn.disabled = box.scrollLeft <= 4;
-      nextBtn.disabled = box.scrollLeft + box.clientWidth >= box.scrollWidth - 4;
-    }
-    function railScroll(dir) {
-      if (!box) return;
-      box.scrollBy({ left: dir * Math.max(160, box.clientWidth * .8), behavior: reduced ? 'auto' : 'smooth' });
-    }
-    if (prevBtn) prevBtn.addEventListener('click', function () { railScroll(-1); });
-    if (nextBtn) nextBtn.addEventListener('click', function () { railScroll(1); });
-    if (box) {
-      box.addEventListener('scroll', railEdges, { passive: true });
-      window.addEventListener('resize', railEdges);
-    }
 
     markRail = function () {
       var shown = releases.filter(function (r) { return !!r.offsetParent; });
       if (!shown.length) return;
       var current = shown[0];
-      shown.forEach(function (r) { if (r.getBoundingClientRect().top <= 150) current = r; });
+      shown.forEach(function (r) { if (r.getBoundingClientRect().top <= 160) current = r; });
       var doc = document.documentElement;
       if (window.scrollY + doc.clientHeight >= doc.scrollHeight - 4) current = shown[shown.length - 1];
       if (current === lastActive) return;
       lastActive = current;
       links.forEach(function (a) { a.classList.toggle('is-active', a.getAttribute('href') === '#' + current.id); });
+      var v = $('.release-version', current);
+      var t = $('time', current);
+      var vText = v ? v.textContent.trim() : '';
+      var tText = t ? t.textContent.trim() : '';
       if (readout) {
-        var v = $('.release-version', current);
-        var t = $('time', current);
         var b = readout.querySelector('b');
         var em = readout.querySelector('em');
-        if (v && b) b.textContent = v.textContent.trim();
-        if (t && em) em.textContent = t.textContent.trim();
+        if (b && vText) b.textContent = vText;
+        if (em && tText) em.textContent = tText;
+      }
+      if (drawerCurrent && vText) {
+        drawerCurrent.textContent = vText + (tText ? ' · ' + tText : '');
       }
       var act = $('.rail-link.is-active', rail);
-      if (act && box) {
-        var ar = act.getBoundingClientRect(), br = box.getBoundingClientRect();
-        if (ar.left < br.left || ar.right > br.right) {
-          box.scrollBy({ left: ar.left - br.left - (br.width - ar.width) / 2, behavior: reduced ? 'auto' : 'smooth' });
+      if (act && window.innerWidth > 960) {
+        var ar = act.getBoundingClientRect(), rr = rail.getBoundingClientRect();
+        if (ar.top < rr.top || ar.bottom > rr.bottom) {
+          act.scrollIntoView({ block: 'nearest' });
         }
       }
-      railEdges();
     };
 
     markRail();
     markTimeline();
-    railEdges();
   }
 
   if ($('.release')) initUpdates();

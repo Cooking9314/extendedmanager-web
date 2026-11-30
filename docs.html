@@ -96,84 +96,111 @@
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
             </button>
           </div>
-          <div class="docs-scope" id="docs-scope">
-            <button class="docs-scope-trigger" id="docs-scope-trigger" type="button" aria-expanded="false" aria-controls="docs-scope-menu">
-              <span class="docs-scope-ico" id="docs-scope-current-ico" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3Z"/><path d="M12 12 4 7.5"/><path d="M12 12l8-4.5"/><path d="M12 12v9"/></svg>
-              </span>
-              <span class="docs-scope-text">
-                <strong id="docs-scope-current-title">Minecraft</strong>
-                <span id="docs-scope-current-desc">Документация по Minecraft</span>
-              </span>
-              <svg class="docs-scope-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-            </button>
-            <div class="docs-scope-menu" id="docs-scope-menu" role="group" aria-label="Раздел документации">
-              <div class="docs-scope-menu-inner">
-                <button class="docs-scope-btn is-active" type="button" data-scope="minecraft" aria-pressed="true">
-                  <span class="docs-scope-ico" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3Z"/><path d="M12 12 4 7.5"/><path d="M12 12l8-4.5"/><path d="M12 12v9"/></svg>
-                  </span>
-                  <span class="docs-scope-text">
-                    <strong>Minecraft</strong>
-                    <span>Документация по Minecraft</span>
-                  </span>
-                </button>
-                <button class="docs-scope-btn" type="button" data-scope="api" aria-pressed="false">
-                  <span class="docs-scope-ico" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></svg>
-                  </span>
-                  <span class="docs-scope-text">
-                    <strong>API</strong>
-                    <span>Документация по API</span>
-                  </span>
-                </button>
+          <div class="docs-side-pin">
+            <div class="docs-scope" id="docs-scope">
+              <button class="docs-scope-trigger" id="docs-scope-trigger" type="button" aria-expanded="false" aria-controls="docs-scope-menu">
+                <span class="docs-scope-ico" id="docs-scope-current-ico" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3Z"/><path d="M12 12 4 7.5"/><path d="M12 12l8-4.5"/><path d="M12 12v9"/></svg>
+                </span>
+                <span class="docs-scope-text">
+                  <strong id="docs-scope-current-title">Minecraft</strong>
+                  <span id="docs-scope-current-desc">Документация по Minecraft</span>
+                </span>
+                <svg class="docs-scope-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="docs-scope-menu" id="docs-scope-menu" role="group" aria-label="Раздел документации">
+                <div class="docs-scope-menu-inner">
+                  <button class="docs-scope-btn is-active" type="button" data-scope="minecraft" aria-pressed="true">
+                    <span class="docs-scope-ico" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3Z"/><path d="M12 12 4 7.5"/><path d="M12 12l8-4.5"/><path d="M12 12v9"/></svg>
+                    </span>
+                    <span class="docs-scope-text">
+                      <strong>Minecraft</strong>
+                      <span>Документация по Minecraft</span>
+                    </span>
+                  </button>
+                  <button class="docs-scope-btn" type="button" data-scope="placeholders" aria-pressed="false">
+                    <span class="docs-scope-ico" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H6a2 2 0 0 0-2 2v3a2 2 0 0 1-2 2 2 2 0 0 1 2 2v3a2 2 0 0 0 2 2h2"/><path d="M16 4h2a2 2 0 0 1 2 2v3a2 2 0 0 0 2 2 2 2 0 0 0-2 2v3a2 2 0 0 1-2 2h-2"/><path d="m9.5 14.5 5-5"/><circle cx="9.5" cy="9.5" r=".7" fill="currentColor" stroke="none"/><circle cx="14.5" cy="14.5" r=".7" fill="currentColor" stroke="none"/></svg>
+                    </span>
+                    <span class="docs-scope-text">
+                      <strong>Placeholders</strong>
+                      <span>Документация по Placeholders</span>
+                    </span>
+                  </button>
+                  <button class="docs-scope-btn" type="button" data-scope="api" aria-pressed="false">
+                    <span class="docs-scope-ico" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></svg>
+                    </span>
+                    <span class="docs-scope-text">
+                      <strong>API</strong>
+                      <span>Документация по API</span>
+                    </span>
+                  </button>
+                </div>
               </div>
             </div>
+            <label class="docs-search">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.8-3.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              <input id="docs-search" type="search" placeholder="Поиск" autocomplete="off">
+              <kbd>Ctrl F</kbd>
+            </label>
+            <p class="docs-found" id="docs-found" hidden></p>
           </div>
-          <label class="docs-search">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.8-3.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-            <input id="docs-search" type="search" placeholder="Поиск" autocomplete="off">
-            <kbd>Ctrl F</kbd>
-          </label>
-          <p class="docs-found" id="docs-found" hidden></p>
-          <div class="docs-side-toc" id="docs-side-toc" hidden>
-            <p class="docs-side-toc-title">На этой странице</p>
-            <ul id="docs-side-toc-list"></ul>
-          </div>
-          <nav class="docs-nav" aria-label="Разделы документации">
-            <button class="docs-link docs-link-solo" type="button" data-doc="faq" data-scope="minecraft" data-keywords="вопросы и проблемы частые вопросы">FAQs</button>
-            <p class="docs-group" data-scope="minecraft">Конфигурация</p>
-            <button class="docs-link is-active" type="button" data-doc="start" data-scope="minecraft">Обзор и быстрый старт</button>
-            <button class="docs-link" type="button" data-doc="core" data-scope="minecraft">Ядро и модули</button>
-            <button class="docs-link" type="button" data-doc="database" data-scope="minecraft">База данных</button>
-            <button class="docs-link" type="button" data-doc="worlds" data-scope="minecraft">Миры и спавны</button>
-            <button class="docs-link" type="button" data-doc="heads" data-scope="minecraft">Головы игроков</button>
-            <p class="docs-group" data-scope="minecraft">Модули</p>
-            <button class="docs-link" type="button" data-doc="security" data-scope="minecraft">Безопасность</button>
-            <button class="docs-link" type="button" data-doc="npc" data-scope="minecraft">NPC</button>
-            <button class="docs-link" type="button" data-doc="discord" data-scope="minecraft">Discord-бот</button>
-            <button class="docs-link" type="button" data-doc="restart" data-scope="minecraft">Перезапуск</button>
-            <p class="docs-group" data-scope="minecraft">Команды</p>
-            <button class="docs-link" type="button" data-doc="cmd-rules" data-scope="minecraft">Общее о командах</button>
-            <p class="docs-group" data-scope="minecraft">Интеграции</p>
-            <button class="docs-link" type="button" data-doc="proxy" data-scope="minecraft">Прокси и сеть</button>
-            <button class="docs-link" type="button" data-doc="hooks" data-scope="minecraft">Сторонние плагины</button>
-            <p class="docs-group" data-scope="minecraft">Сообщения</p>
-            <button class="docs-link" type="button" data-doc="chat" data-scope="minecraft">Чат и рассылка</button>
-            <button class="docs-link" type="button" data-doc="adminaction" data-scope="minecraft">Действия администрации</button>
-            <button class="docs-link" type="button" data-doc="motd" data-scope="minecraft">MOTD и иконка</button>
-            <button class="docs-link" type="button" data-doc="text" data-scope="minecraft">Оформление текста</button>
-            <button class="docs-link" type="button" data-doc="placeholders" data-scope="minecraft">Плейсхолдеры</button>
+          <div class="docs-side-scroll" id="docs-side-scroll">
+            <div class="docs-side-toc" id="docs-side-toc" hidden>
+              <p class="docs-side-toc-title">На этой странице</p>
+              <ul id="docs-side-toc-list"></ul>
+            </div>
+            <nav class="docs-nav" aria-label="Разделы документации">
+              <button class="docs-link docs-link-solo" type="button" data-doc="faq" data-scope="minecraft" data-keywords="вопросы и проблемы частые вопросы">FAQs</button>
+              <p class="docs-group" data-scope="minecraft">Конфигурация</p>
+              <button class="docs-link is-active" type="button" data-doc="start" data-scope="minecraft">Обзор и быстрый старт</button>
+              <button class="docs-link" type="button" data-doc="core" data-scope="minecraft">Ядро и модули</button>
+              <button class="docs-link" type="button" data-doc="database" data-scope="minecraft">База данных</button>
+              <button class="docs-link" type="button" data-doc="worlds" data-scope="minecraft">Миры и спавны</button>
+              <button class="docs-link" type="button" data-doc="heads" data-scope="minecraft">Головы игроков</button>
+              <p class="docs-group" data-scope="minecraft">Модули</p>
+              <button class="docs-link" type="button" data-doc="security" data-scope="minecraft">Безопасность</button>
+              <button class="docs-link" type="button" data-doc="chat" data-scope="minecraft">Чат и рассылка</button>
+              <button class="docs-link" type="button" data-doc="motd" data-scope="minecraft">MOTD и иконка</button>
+              <button class="docs-link" type="button" data-doc="npc" data-scope="minecraft">NPC</button>
+              <button class="docs-link" type="button" data-doc="discord" data-scope="minecraft">Discord-бот</button>
+              <button class="docs-link" type="button" data-doc="restart" data-scope="minecraft">Перезапуск</button>
+              <p class="docs-group" data-scope="minecraft">Команды</p>
+              <button class="docs-link" type="button" data-doc="cmd-rules" data-scope="minecraft">Общее о командах</button>
+              <p class="docs-group" data-scope="minecraft">Интеграции</p>
+              <button class="docs-link" type="button" data-doc="proxy" data-scope="minecraft">Прокси и сеть</button>
+              <button class="docs-link" type="button" data-doc="hooks" data-scope="minecraft">Сторонние плагины</button>
+              <p class="docs-group" data-scope="minecraft">Сообщения</p>
+              <button class="docs-link" type="button" data-doc="adminaction" data-scope="minecraft">Действия администрации</button>
+              <button class="docs-link" type="button" data-doc="text" data-scope="minecraft">Оформление текста</button>
 
-            <p class="docs-group" data-scope="api">Основы</p>
-            <button class="docs-link" type="button" data-doc="api" data-scope="api">Обзор и подключение</button>
-            <button class="docs-link" type="button" data-doc="api-addon" data-scope="api">Минимальный аддон и ограничения</button>
-            <p class="docs-group" data-scope="api">Справочник</p>
-            <button class="docs-link" type="button" data-doc="api-services" data-scope="api">Сервисы</button>
-            <button class="docs-link" type="button" data-doc="api-events" data-scope="api">События</button>
-            <button class="docs-link" type="button" data-doc="api-extend" data-scope="api">Плейсхолдеры и команды</button>
-          </nav>
-          <p class="docs-empty" hidden>Ничего не найдено</p>
+              <p class="docs-group" data-scope="placeholders">Принцип работы</p>
+              <button class="docs-link" type="button" data-doc="placeholders" data-scope="placeholders" data-keywords="плейсхолдеры placeholderapi %em_%">Обзор плейсхолдеров</button>
+              <button class="docs-link" type="button" data-doc="placeholders" data-anchor="ph-kinds" data-scope="placeholders" data-keywords="реестр местные виды placeholderapi">Два вида: реестр и местные</button>
+              <button class="docs-link" type="button" data-doc="placeholders" data-anchor="ph-where" data-scope="placeholders" data-keywords="где подставляются файлы конфиг tab npc">Где подставляются</button>
+              <button class="docs-link" type="button" data-doc="placeholders" data-anchor="ph-args" data-scope="placeholders" data-keywords="аргумент двоеточие uuid ник регистр">Аргумент после двоеточия</button>
+              <p class="docs-group" data-scope="placeholders">Ключи реестра</p>
+              <button class="docs-link" type="button" data-doc="placeholders" data-anchor="ph-server" data-scope="placeholders" data-keywords="%em_version% %em_online% %em_max_players% %em_tps% %em_server%">Сервер и сеть</button>
+              <button class="docs-link" type="button" data-doc="placeholders" data-anchor="ph-player" data-scope="placeholders" data-keywords="%em_player% %em_displayname% %em_nickname% %em_uuid% %em_sid% %em_registered% %em_last_seen% %em_world%">Игрок и аккаунт</button>
+              <button class="docs-link" type="button" data-doc="placeholders" data-anchor="ph-punish" data-scope="placeholders" data-keywords="%em_banned% %em_muted% %em_gagged% %em_warnings% %em_twofactor% %em_discord%">Наказания и Discord</button>
+              <button class="docs-link" type="button" data-doc="placeholders" data-anchor="ph-ranks" data-scope="placeholders" data-keywords="%em_group% %em_groups% %em_group_weight% %em_prefix% %em_suffix% luckperms">Привилегии LuckPerms</button>
+              <button class="docs-link" type="button" data-doc="placeholders" data-anchor="ph-state" data-scope="placeholders" data-keywords="%em_afk% %em_afk_tabinfo% %em_afk_time% %em_vanished% %em_frozen% %em_god% %em_fly% %em_ping% %em_gamemode% %em_voice% %em_voice_group% %em_region%">Состояния игрока</button>
+              <button class="docs-link" type="button" data-doc="placeholders" data-anchor="ph-skin" data-scope="placeholders" data-keywords="%em_skin% %em_playerhead% %em_playerbody% скины головы">Скины и головы</button>
+              <p class="docs-group" data-scope="placeholders">Токены сообщений</p>
+              <button class="docs-link" type="button" data-doc="placeholders" data-anchor="ph-local" data-scope="placeholders" data-keywords="местные токены main_messages.yml admin_action.yml chat_config.yml">%em_*% и main_messages</button>
+
+              <p class="docs-group" data-scope="api">Основы</p>
+              <button class="docs-link" type="button" data-doc="api" data-scope="api">Обзор и подключение</button>
+              <button class="docs-link" type="button" data-doc="api-addon" data-scope="api">Минимальный аддон и ограничения</button>
+              <p class="docs-group" data-scope="api">Справочник</p>
+              <button class="docs-link" type="button" data-doc="api-services" data-scope="api">Сервисы</button>
+              <button class="docs-link" type="button" data-doc="api-events" data-scope="api">События</button>
+              <button class="docs-link" type="button" data-doc="api-extend" data-scope="api">Плейсхолдеры и команды</button>
+            </nav>
+            <p class="docs-empty" hidden>Ничего не найдено</p>
+          </div>
         </aside>
 
         <div class="docs-main">
@@ -366,8 +393,8 @@ limbo:
             </div>
           </article>
 
-          <article class="doc" id="doc-chat" data-group="Сообщения">
-            <p class="doc-crumbs">Документация <span>/</span> Сообщения</p>
+          <article class="doc" id="doc-chat" data-group="Модули">
+            <p class="doc-crumbs">Документация <span>/</span> Модули</p>
             <h2>Чат и рассылка</h2>
             <p class="doc-lead">Модуль <code>chat</code>: форматы чатов, анти-спам, рассылка по расписанию и админ-чат. Файлы: <code>chat/chat_config.yml</code>, <code>chat/broadcast.yml</code>, <code>chat/adminchat_config.yml</code>.</p>
 
@@ -581,8 +608,8 @@ heal-self: "%em_admin_name% восстановил здоровье %em_oneself%
             <div class="callout callout-note"><p>С 0.10.6 публикация настраивается только шаблонами этого файла: секция <code>spawn</code> в <code>config.yml</code> ушла, а тексты цели переехали в <code>target</code> в 0.12.7. Ретрансляцию действий в Discord удалили ещё в 0.8.0, отдельный канал для AdminAction не нужен.</p></div>
           </article>
 
-          <article class="doc" id="doc-motd" data-group="Сообщения">
-            <p class="doc-crumbs">Документация <span>/</span> Сообщения</p>
+          <article class="doc" id="doc-motd" data-group="Модули">
+            <p class="doc-crumbs">Документация <span>/</span> Модули</p>
             <h2>MOTD и иконка</h2>
             <p class="doc-lead">Модуль <code>motd</code>: своё описание в списке серверов и иконка. Файл: <code>motd/motd_config.yml</code>.</p>
 
@@ -4264,8 +4291,8 @@ links:
             </div>
           </article>
 
-          <article class="doc" id="doc-placeholders" data-group="Сообщения">
-            <p class="doc-crumbs">Документация <span>/</span> Сообщения</p>
+          <article class="doc" id="doc-placeholders" data-group="Placeholders" data-scope="placeholders">
+            <p class="doc-crumbs">Документация <span>/</span> Placeholders</p>
             <h2>Плейсхолдеры</h2>
             <p class="doc-lead">Плейсхолдеры <code>%em_*%</code> подставляют в тексты имя игрока, SID аккаунта, состояние наказания, группу LuckPerms, онлайн сервера и голову скина. Часть значений знает реестр плагина, остальные передаёт сама команда или модуль.</p>
 
