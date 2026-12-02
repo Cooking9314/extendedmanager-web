@@ -8,80 +8,6 @@
   var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ----- Анимированный фон ----- */
-  function initBackground() {
-    var layer = document.createElement('div');
-    layer.className = 'bg-ambient';
-    layer.setAttribute('aria-hidden', 'true');
-    layer.innerHTML = '<div class="bg-aurora bg-aurora-a"></div><div class="bg-aurora bg-aurora-b"></div><div class="bg-grid"></div>';
-    var canvas = document.createElement('canvas');
-    canvas.className = 'bg-particles';
-    layer.appendChild(canvas);
-    document.body.insertBefore(layer, document.body.firstChild);
-    if (reduced) return;
-    var ctx = canvas.getContext('2d');
-    if (!ctx) return;
-    var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-    var colors = ['79,169,255', '85,224,208', '125,92,255', '199,146,234'];
-    var W = 0, H = 0, parts = [], running = true, raf = 0, lastTs = 0;
-
-    function make() {
-      var r = Math.random() * 1.6 + .9;
-      return {
-        x: Math.random() * W, y: Math.random() * H,
-        r: r,
-        vy: -(Math.random() * 20 + 9), vx: (Math.random() - .5) * 8,
-        swayAmp: Math.random() * 10 + 3, swayFreq: Math.random() * .8 + .4,
-        a: Math.random() * .45 + .26, tw: Math.random() * Math.PI * 2,
-        c: colors[(Math.random() * colors.length) | 0],
-        glow: r > 1.85
-      };
-    }
-    function resize() {
-      W = window.innerWidth; H = window.innerHeight;
-      canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
-      canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      var count = Math.max(28, Math.min(78, Math.round(W * H / 21000)));
-      parts = [];
-      for (var i = 0; i < count; i++) parts.push(make());
-    }
-    function frame(ts) {
-      if (!running) return;
-      var dt = lastTs ? Math.min(.05, (ts - lastTs) / 1000) : .016;
-      lastTs = ts || 0;
-      ctx.clearRect(0, 0, W, H);
-      for (var i = 0; i < parts.length; i++) {
-        var p = parts[i];
-        p.tw += dt * 1.5;
-        p.y += p.vy * dt;
-        p.x += p.vx * dt + Math.sin(p.tw * p.swayFreq) * p.swayAmp * dt;
-        if (p.y < -14) { p.y = H + 14; p.x = Math.random() * W; }
-        if (p.x < -14) p.x = W + 14; else if (p.x > W + 14) p.x = -14;
-        var alpha = p.a * (.62 + .38 * Math.sin(p.tw));
-        if (p.glow) {
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.r * 2.8, 0, 6.2832);
-          ctx.fillStyle = 'rgba(' + p.c + ',' + (alpha * .18).toFixed(3) + ')';
-          ctx.fill();
-        }
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, 6.2832);
-        ctx.fillStyle = 'rgba(' + p.c + ',' + alpha.toFixed(3) + ')';
-        ctx.fill();
-      }
-      raf = window.requestAnimationFrame(frame);
-    }
-    document.addEventListener('visibilitychange', function () {
-      if (document.hidden) { running = false; window.cancelAnimationFrame(raf); }
-      else if (!running) { running = true; lastTs = 0; raf = window.requestAnimationFrame(frame); }
-    });
-    window.addEventListener('resize', resize);
-    resize();
-    raf = window.requestAnimationFrame(frame);
-  }
-  initBackground();
-
   /* ----- Источник прокрутки: окно или центр документации ----- */
   var docsMain = $('.docs-main');
   function appMode() { return !!docsMain && window.matchMedia('(min-width: 901px)').matches; }
@@ -292,7 +218,7 @@
   var CAT_FALLBACK = '<path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19"/>';
 
   function catIcon(label) {
-    return '<svg class="cat-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+    return '<svg class="cat-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
       (CAT_ICONS[label] || CAT_FALLBACK) + '</svg>';
   }
 
@@ -569,9 +495,7 @@
         if (scopeCurDesc && btnDesc) scopeCurDesc.textContent = btnDesc.textContent;
       }
       if (search && search.placeholder !== undefined) {
-        search.placeholder = scope === 'api'
-          ? 'Поиск по API'
-          : (scope === 'placeholders' ? 'Поиск по Placeholders' : 'Поиск');
+        search.placeholder = 'Поиск';
       }
       filterDocs();
     }
@@ -1553,56 +1477,6 @@
       });
     });
   });
-
-  /* ----- Заставка при загрузке ----- */
-  var preloader = $('#preloader');
-  if (preloader) {
-    var pct = $('#preloader-pct');
-    var barFill = $('#preloader-bar-fill');
-    var tip = $('#preloader-tip');
-    var tips = ['ядро', 'модули', 'конфигурация', 'интеграции', 'сообщество'];
-    var loaded = false, tipI = 0, tipTimer = 0, start = null;
-
-    function setP(v) {
-      if (pct) pct.textContent = Math.round(v) + '%';
-      if (barFill) barFill.style.transform = 'scaleX(' + (v / 100) + ')';
-    }
-    function ramp(ts) {
-      if (start === null) start = ts;
-      var t = Math.min((ts - start) / 1300, 1);
-      var eased = 1 - Math.pow(1 - t, 3);
-      setP(loaded ? 100 : Math.min(92, eased * 92));
-      if (!loaded && t < 1) window.requestAnimationFrame(ramp);
-    }
-    function finish() {
-      if (loaded) return;
-      loaded = true;
-      setP(100);
-      window.clearInterval(tipTimer);
-      if (tip) { tip.style.opacity = '1'; tip.textContent = 'готово'; }
-      window.setTimeout(function () {
-        preloader.classList.add('is-done');
-        window.setTimeout(function () {
-          if (preloader.parentNode) preloader.parentNode.removeChild(preloader);
-        }, 650);
-      }, 380);
-    }
-
-    if (reduced) {
-      finish();
-    } else {
-      window.requestAnimationFrame(ramp);
-      tipTimer = window.setInterval(function () {
-        tipI = (tipI + 1) % tips.length;
-        if (!tip) return;
-        tip.style.opacity = '0';
-        window.setTimeout(function () { tip.textContent = tips[tipI]; tip.style.opacity = '1'; }, 180);
-      }, 700);
-      if (document.readyState === 'complete') window.setTimeout(finish, 500);
-      else window.addEventListener('load', function () { window.setTimeout(finish, 420); });
-      window.setTimeout(function () { if (!loaded) finish(); }, 4000);
-    }
-  }
 
   onScroll();
 })();
