@@ -1229,6 +1229,210 @@
   }
   initCarousel();
 
+  /* ----- Настройки сайта (тема, лигатуры, Nerd Font в localStorage) ----- */
+  var SETTINGS_KEY = 'em-settings';
+  var SETTINGS_DEFAULT = { theme: 'dark', ligatures: true, nerdfont: false };
+
+  function readSettings() {
+    try {
+      var raw = window.localStorage ? window.localStorage.getItem(SETTINGS_KEY) : null;
+      var parsed = raw ? JSON.parse(raw) : {};
+      return {
+        theme: parsed && parsed.theme === 'light' ? 'light' : 'dark',
+        ligatures: parsed && parsed.ligatures === false ? false : true,
+        nerdfont: Boolean(parsed && parsed.nerdfont === true)
+      };
+    } catch (e) {
+      return { theme: SETTINGS_DEFAULT.theme, ligatures: SETTINGS_DEFAULT.ligatures, nerdfont: SETTINGS_DEFAULT.nerdfont };
+    }
+  }
+
+  function saveSettings(state) {
+    try {
+      if (window.localStorage) window.localStorage.setItem(SETTINGS_KEY, JSON.stringify(state));
+    } catch (e) {}
+  }
+
+  function applySettings(state) {
+    var root = document.documentElement;
+    root.setAttribute('data-theme', state.theme);
+    root.setAttribute('data-ligatures', state.ligatures ? 'on' : 'off');
+    root.setAttribute('data-nerdfont', state.nerdfont ? 'on' : 'off');
+    var themeMeta = $('meta[name="theme-color"]');
+    if (themeMeta) themeMeta.setAttribute('content', state.theme === 'light' ? '#f6f7fb' : '#0b0d12');
+  }
+
+  function initSettings() {
+    var triggers = $$('[data-settings-open]');
+    var state = readSettings();
+    applySettings(state);
+    if (!triggers.length) return;
+
+    var dialog = document.createElement('dialog');
+    dialog.className = 'settings-dialog';
+    dialog.id = 'settings-dialog';
+    dialog.setAttribute('aria-labelledby', 'settings-title');
+    dialog.innerHTML =
+      '<div class="settings-panel">' +
+        '<div class="settings-head">' +
+          '<h2 id="settings-title">Настройки</h2>' +
+          '<button class="settings-close" type="button" aria-label="Закрыть настройки">' +
+            '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>' +
+          '</button>' +
+        '</div>' +
+        '<div class="settings-notice" role="note">' +
+          '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>' +
+          '<p>Настройки сохраняются локально в кэше браузера (localStorage) и действуют только на этом устройстве. При очистке данных сайта они вернутся к стандартным.</p>' +
+        '</div>' +
+        '<div class="settings-body">' +
+          '<div class="settings-row settings-row-theme">' +
+            '<div class="settings-row-info">' +
+              '<span class="settings-label" id="settings-theme-label">Тема оформления</span>' +
+              '<span class="settings-desc">Светлая или тёмная палитра интерфейса</span>' +
+            '</div>' +
+            '<div class="settings-segmented" role="radiogroup" aria-labelledby="settings-theme-label">' +
+              '<button type="button" class="settings-seg-btn" data-theme-opt="dark" role="radio" aria-checked="true">' +
+                '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>' +
+                '<span>Тёмная</span>' +
+              '</button>' +
+              '<button type="button" class="settings-seg-btn" data-theme-opt="light" role="radio" aria-checked="false">' +
+                '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>' +
+                '<span>Светлая</span>' +
+              '</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="settings-row">' +
+            '<div class="settings-row-info">' +
+              '<label class="settings-label" for="opt-ligatures">Лигатуры шрифта</label>' +
+              '<span class="settings-desc">Соединять символы вроде <code>-&gt;</code>, <code>!==</code> и <code>&gt;=</code> в коде и интерфейсе</span>' +
+            '</div>' +
+            '<button class="settings-switch" id="opt-ligatures" type="button" role="switch" aria-checked="true">' +
+              '<span class="settings-switch-thumb" aria-hidden="true"></span>' +
+            '</button>' +
+          '</div>' +
+          '<div class="settings-row">' +
+            '<div class="settings-row-info">' +
+              '<label class="settings-label" for="opt-nerdfont">Nerd Font</label>' +
+              '<span class="settings-desc">Использовать JetBrainsMono Nerd Font для кода, команд и меток</span>' +
+            '</div>' +
+            '<button class="settings-switch" id="opt-nerdfont" type="button" role="switch" aria-checked="false">' +
+              '<span class="settings-switch-thumb" aria-hidden="true"></span>' +
+            '</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="settings-foot">' +
+          '<button class="settings-reset" type="button">Сбросить настройки</button>' +
+        '</div>' +
+      '</div>';
+
+    document.body.appendChild(dialog);
+
+    var closeBtn = $('.settings-close', dialog);
+    var resetBtn = $('.settings-reset', dialog);
+    var themeBtns = $$('[data-theme-opt]', dialog);
+    var ligSwitch = $('#opt-ligatures', dialog);
+    var nerdSwitch = $('#opt-nerdfont', dialog);
+    var lastTrigger = null;
+
+    function syncControls() {
+      themeBtns.forEach(function (btn) {
+        var active = btn.getAttribute('data-theme-opt') === state.theme;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-checked', String(active));
+      });
+      if (ligSwitch) {
+        ligSwitch.classList.toggle('is-on', state.ligatures);
+        ligSwitch.setAttribute('aria-checked', String(state.ligatures));
+      }
+      if (nerdSwitch) {
+        nerdSwitch.classList.toggle('is-on', state.nerdfont);
+        nerdSwitch.setAttribute('aria-checked', String(state.nerdfont));
+      }
+      if (resetBtn) {
+        var isDefault = state.theme === SETTINGS_DEFAULT.theme &&
+          state.ligatures === SETTINGS_DEFAULT.ligatures &&
+          state.nerdfont === SETTINGS_DEFAULT.nerdfont;
+        resetBtn.disabled = isDefault;
+      }
+    }
+
+    function commit(next) {
+      state = next;
+      applySettings(state);
+      saveSettings(state);
+      syncControls();
+    }
+
+    function openSettings(trigger) {
+      lastTrigger = trigger || null;
+      syncControls();
+      triggers.forEach(function (t) { t.classList.add('is-active'); });
+      if (typeof dialog.showModal === 'function') {
+        if (!dialog.open) dialog.showModal();
+      } else {
+        dialog.setAttribute('open', '');
+      }
+      if (closeBtn) closeBtn.focus();
+    }
+
+    function closeSettings() {
+      triggers.forEach(function (t) { t.classList.remove('is-active'); });
+      if (typeof dialog.close === 'function') {
+        if (dialog.open) dialog.close();
+      } else {
+        dialog.removeAttribute('open');
+      }
+      if (lastTrigger && typeof lastTrigger.focus === 'function') lastTrigger.focus();
+    }
+
+    triggers.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        if (dialog.open) closeSettings();
+        else openSettings(btn);
+      });
+    });
+
+    if (closeBtn) closeBtn.addEventListener('click', closeSettings);
+    dialog.addEventListener('click', function (event) {
+      if (event.target === dialog) closeSettings();
+    });
+    dialog.addEventListener('close', function () {
+      triggers.forEach(function (t) { t.classList.remove('is-active'); });
+    });
+
+    themeBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var nextTheme = btn.getAttribute('data-theme-opt') === 'light' ? 'light' : 'dark';
+        commit({ theme: nextTheme, ligatures: state.ligatures, nerdfont: state.nerdfont });
+      });
+    });
+
+    if (ligSwitch) {
+      ligSwitch.addEventListener('click', function () {
+        commit({ theme: state.theme, ligatures: !state.ligatures, nerdfont: state.nerdfont });
+      });
+    }
+
+    if (nerdSwitch) {
+      nerdSwitch.addEventListener('click', function () {
+        commit({ theme: state.theme, ligatures: state.ligatures, nerdfont: !state.nerdfont });
+      });
+    }
+
+    if (resetBtn) {
+      resetBtn.addEventListener('click', function () {
+        commit({
+          theme: SETTINGS_DEFAULT.theme,
+          ligatures: SETTINGS_DEFAULT.ligatures,
+          nerdfont: SETTINGS_DEFAULT.nerdfont
+        });
+      });
+    }
+
+    syncControls();
+  }
+  initSettings();
+
   /* ----- Discord-виджет ----- */
   function initDiscord() {
     var widget = $('#discord-widget');
@@ -1239,7 +1443,24 @@
     var icon = $('#discord-icon');
     var avatar = $('.discord-avatar', widget);
     var copyBtn = $('#discord-copy-invite', widget);
-    if (icon && avatar) icon.addEventListener('error', function () { avatar.classList.add('is-fallback'); });
+    var FALLBACK_ICON_URL = 'https://cdn.discordapp.com/icons/1567738200682668113/7ede47107504a44de4344b35b71c6245.png?size=256';
+
+    function loadGuildIcon(url) {
+      if (!icon || !avatar || !url) return;
+      avatar.classList.add('is-loading');
+      icon.onload = function () {
+        avatar.classList.remove('is-loading', 'is-fallback');
+      };
+      icon.onerror = function () {
+        avatar.classList.remove('is-loading');
+        avatar.classList.add('is-fallback');
+      };
+      icon.src = url;
+      if (icon.complete && icon.naturalWidth > 0) {
+        avatar.classList.remove('is-loading', 'is-fallback');
+      }
+    }
+
     if (copyBtn) {
       var copyLabel = $('span', copyBtn);
       var originalLabel = copyLabel ? copyLabel.textContent : '';
@@ -1260,23 +1481,26 @@
 
     var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
     var timer = controller ? window.setTimeout(function () { controller.abort(); }, 7000) : null;
-    fetch('https://discord.com/api/v9/invites/3KHgzWhAN9?with_counts=true', controller ? { signal: controller.signal } : {})
+    fetch('https://discord.com/api/v10/invites/3KHgzWhAN9?with_counts=true', controller ? { signal: controller.signal } : {})
       .then(function (r) { return r.ok ? r.json() : Promise.reject(new Error('http')); })
       .then(function (j) {
         if (timer) window.clearTimeout(timer);
         if (j.guild && j.guild.name && nameEl) nameEl.textContent = j.guild.name;
         if (typeof j.approximate_presence_count === 'number' && onlineEl) onlineEl.textContent = String(j.approximate_presence_count);
         if (typeof j.approximate_member_count === 'number' && membersEl) membersEl.textContent = String(j.approximate_member_count);
-        if (j.guild && j.guild.icon && icon && avatar) {
+        if (j.guild && j.guild.icon && j.guild.id) {
           /* Анимированный аватар отдаётся только как gif, png для него 404. */
           var ext = j.guild.icon.indexOf('a_') === 0 ? 'gif' : 'png';
-          icon.src = 'https://cdn.discordapp.com/icons/' + j.guild.id + '/' + j.guild.icon + '.' + ext + '?size=256';
-          avatar.classList.remove('is-fallback');
+          loadGuildIcon('https://cdn.discordapp.com/icons/' + j.guild.id + '/' + j.guild.icon + '.' + ext + '?size=256');
+        } else if (avatar) {
+          avatar.classList.remove('is-loading');
+          avatar.classList.add('is-fallback');
         }
         widget.classList.add('is-live');
       })
       .catch(function () {
         if (timer) window.clearTimeout(timer);
+        loadGuildIcon(FALLBACK_ICON_URL);
         widget.classList.add('is-fallback');
       });
   }

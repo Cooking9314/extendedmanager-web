@@ -1,20 +1,21 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-theme="dark" data-ligatures="on" data-nerdfont="off">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Extended Manager: ядро управления сервером Minecraft</title>
 <meta name="description" content="Extended Manager: регистрация и вход с Argon2id, наказания, чат и рассылка, мульти-миры, NPC, Discord-бот, перезапуск сервера и Java API для аддонов. Один JAR для Paper, Purpur, Bukkit и Spigot 26.2 / 26.3.">
-<meta name="theme-color" content="#0a0c11">
+<meta name="theme-color" content="#0b0d12">
 <meta property="og:title" content="Extended Manager: весь сервер под вашим контролем">
 <meta property="og:description" content="Один JAR вместо десятка плагинов: вход, наказания, чат, миры, NPC, Discord, перезапуск и Java API для аддонов.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234fa9ff'/%3E%3Cstop offset='1' stop-color='%237d5cff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Cpath d='M13.69%2020.63L6%2020.63L6%2011.37L13.52%2011.37L13.52%2013.73L9.07%2013.73L9.07%2014.81L12.98%2014.81L12.98%2017.06L9.07%2017.06L9.07%2018.27L13.69%2018.27L13.69%2020.63M17.74%2020.63L14.9%2020.63L14.9%2011.37L17.46%2011.37L20.47%2016.3L23.41%2011.37L25.97%2011.37L26%2020.63L23.16%2020.63L23.13%2016.41L21.12%2019.79L19.75%2019.79L17.74%2016.56L17.74%2020.63' fill='%23fff'/%3E%3C/svg%3E">
+<script>(function(){try{var s=JSON.parse(localStorage.getItem('em-settings')||'{}');var d=document.documentElement;var t=s.theme==='light'?'light':'dark';d.setAttribute('data-theme',t);d.setAttribute('data-ligatures',s.ligatures===false?'off':'on');d.setAttribute('data-nerdfont',s.nerdfont===true?'on':'off');var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='light'?'#f6f7fb':'#0b0d12');}catch(e){}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="index.css?v=25">
-<script src="script.js?v=25" defer></script>
+<link rel="stylesheet" href="index.css?v=26">
+<script src="script.js?v=26" defer></script>
 </head>
 <body>
 
@@ -39,9 +40,15 @@
       <a href="updates.html"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>Обновления</a>
       <a href="roadmap.html"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14"/><path d="M8 8h8"/><path d="M8 12h8"/><path d="M8 16h5"/></svg>План обновлений<span class="nav-soon">скоро</span></a>
     </nav>
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Меню разделов">
-      <span></span><span></span><span></span>
-    </button>
+    <div class="header-actions">
+      <button class="header-settings-btn" type="button" data-settings-open aria-haspopup="dialog" aria-label="Настройки сайта">
+        <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+        <span>Настройки</span>
+      </button>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Меню разделов">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
   </div>
 </header>
 
@@ -293,138 +300,69 @@ api.placeholders().register(this, "status", (p, arg) -&gt;
     </div>
   </section>
 
-  <section class="section" id="download">
+  <section class="section community-section" id="community">
     <div class="container">
-      <div class="section-head reveal">
-        <div>
-          <h2>Скачать <span class="accent">Extended Manager</span></h2>
-          <p>Плагин появится на трёх площадках одновременно. Выбирайте удобный способ: следите за сборками в исходниках, обновляйте мод в один клик через лаунчер или добавляйте его в свою сборку сервера.</p>
+      <div class="community-shell reveal" id="discord-widget">
+        <div class="community-lead">
+          <p class="eyebrow community-eyebrow">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.27 5.33C17.94 4.71 16.5 4.26 15 4a.09.09 0 0 0-.07.03c-.18.33-.39.76-.53 1.09a16.09 16.09 0 0 0-4.8 0c-.14-.34-.35-.76-.54-1.09-.01-.02-.04-.03-.07-.03-1.5.26-2.93.71-4.27 1.33-.01 0-.02.01-.03.02-2.72 4.07-3.47 8.03-3.1 11.95 0 .02.01.04.03.05 1.8 1.32 3.53 2.12 5.24 2.65.03.01.06 0 .07-.02.4-.55.76-1.13 1.07-1.74.02-.04 0-.08-.04-.09-.57-.22-1.11-.48-1.64-.78-.04-.02-.04-.08-.01-.11.11-.08.22-.17.33-.25.02-.02.05-.02.07-.01 3.44 1.57 7.15 1.57 10.55 0 .02-.01.05-.01.07.01.11.09.22.17.33.26.04.03.04.09-.01.11-.52.31-1.07.56-1.64.78-.04.01-.05.06-.04.09.32.61.68 1.19 1.07 1.74.03.01.06.02.09.01 1.72-.53 3.45-1.33 5.25-2.65.02-.01.03-.03.03-.05.44-4.53-.73-8.46-3.1-11.95-.01-.01-.02-.02-.04-.02zM8.52 14.91c-1.03 0-1.89-.95-1.89-2.12s.84-2.12 1.89-2.12c1.06 0 1.9.96 1.89 2.12 0 1.17-.84 2.12-1.89 2.12zm6.97 0c-1.03 0-1.89-.95-1.89-2.12s.84-2.12 1.89-2.12c1.06 0 1.9.96 1.89 2.12 0 1.17-.83 2.12-1.89 2.12z" fill="currentColor" stroke="none"/></svg>
+            Discord сообщества
+          </p>
+          <div class="discord-server">
+            <div class="discord-avatar is-loading">
+              <img id="discord-icon" alt="Иконка сервера Sunrise Studios в Discord" width="64" height="64" decoding="async" referrerpolicy="no-referrer">
+              <svg class="discord-avatar-fallback" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.27 5.33C17.94 4.71 16.5 4.26 15 4a.09.09 0 0 0-.07.03c-.18.33-.39.76-.53 1.09a16.09 16.09 0 0 0-4.8 0c-.14-.34-.35-.76-.54-1.09-.01-.02-.04-.03-.07-.03-1.5.26-2.93.71-4.27 1.33-.01 0-.02.01-.03.02-2.72 4.07-3.47 8.03-3.1 11.95 0 .02.01.04.03.05 1.8 1.32 3.53 2.12 5.24 2.65.03.01.06 0 .07-.02.4-.55.76-1.13 1.07-1.74.02-.04 0-.08-.04-.09-.57-.22-1.11-.48-1.64-.78-.04-.02-.04-.08-.01-.11.11-.08.22-.17.33-.25.02-.02.05-.02.07-.01 3.44 1.57 7.15 1.57 10.55 0 .02-.01.05-.01.07.01.11.09.22.17.33.26.04.03.04.09-.01.11-.52.31-1.07.56-1.64.78-.04.01-.05.06-.04.09.32.61.68 1.19 1.07 1.74.03.01.06.02.09.01 1.72-.53 3.45-1.33 5.25-2.65.02-.01.03-.03.03-.05.44-4.53-.73-8.46-3.1-11.95-.01-.01-.02-.02-.04-.02zM8.52 14.91c-1.03 0-1.89-.95-1.89-2.12s.84-2.12 1.89-2.12c1.06 0 1.9.96 1.89 2.12 0 1.17-.84 2.12-1.89 2.12zm6.97 0c-1.03 0-1.89-.95-1.89-2.12s.84-2.12 1.89-2.12c1.06 0 1.9.96 1.89 2.12 0 1.17-.83 2.12-1.89 2.12z" fill="currentColor" stroke="none"/></svg>
+            </div>
+            <div class="discord-meta">
+              <h2 class="discord-name" id="discord-name">Sunrise Studios</h2>
+              <p class="discord-counts">
+                <span class="discord-count is-online"><i class="discord-live-dot" aria-hidden="true"></i><strong id="discord-online">3</strong> онлайн</span>
+                <span class="discord-sep" aria-hidden="true">·</span>
+                <span class="discord-count"><strong id="discord-members">11</strong> участников</span>
+              </p>
+            </div>
+          </div>
+          <p class="discord-desc">Поддержка по настройке плагина, анонсы свежих сборок и обсуждение идей. Заходите, задавайте вопросы о модулях, прокси или API и делитесь своими сборками серверов.</p>
+          <div class="discord-actions">
+            <a class="btn discord-btn" href="https://discord.gg/3KHgzWhAN9" target="_blank" rel="noopener noreferrer">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+              Присоединиться
+            </a>
+            <button class="btn discord-copy" id="discord-copy-invite" type="button" data-invite="https://discord.gg/3KHgzWhAN9">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+              <span>discord.gg/3KHgzWhAN9</span>
+            </button>
+          </div>
         </div>
-        <a class="link-more" href="roadmap.html">План обновлений</a>
-      </div>
 
-      <div class="dl-meta reveal">
-        <span><i class="dl-meta-dot" aria-hidden="true"></i>версия 0.15.1</span>
-        <span>один JAR без зависимостей</span>
-        <span>Paper 26.2 и 26.3</span>
-      </div>
-
-      <div class="download-grid">
-        <article class="dl-card dl-github reveal">
-          <span class="dl-soon">Скоро</span>
-          <span class="dl-logo" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.268 1.98-.397 3-.405 1.02.008 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
-          </span>
-          <h3>GitHub</h3>
-          <p>Релизы с готовым JAR, исходный код и точная история изменений по версиям. Здесь сборка появляется раньше, чем на остальных площадках.</p>
-          <ul class="dl-facts">
-            <li>JAR в разделе Releases</li>
-            <li>полный исходный код</li>
-            <li>обсуждения и задачи</li>
-          </ul>
-        </article>
-
-        <article class="dl-card dl-modrinth reveal" style="--d:.08s">
-          <span class="dl-soon">Скоро</span>
-          <span class="dl-logo" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M12.252.004a11.78 11.768 0 0 0-8.92 3.73 11 10.999 0 0 0-2.17 3.11 11.37 11.359 0 0 0-1.16 5.169c0 1.42.17 2.5.6 3.77.24.759.77 1.899 1.17 2.529a12.3 12.298 0 0 0 8.85 5.639c.44.05 2.54.07 2.76.02.2-.04.22.1-.26-1.7l-.36-1.37-1.01-.06a8.5 8.489 0 0 1-5.18-1.8 5.34 5.34 0 0 1-1.3-1.26c0-.05.34-.28.74-.5a37.572 37.545 0 0 1 2.88-1.629c.03 0 .5.45 1.06.98l1 .97 2.07-.43 2.06-.43 1.47-1.47c.8-.8 1.48-1.5 1.48-1.52 0-.09-.42-1.63-.46-1.7-.04-.06-.2-.03-1.02.18-.53.13-1.2.3-1.45.4l-.48.15-.53.53-.53.53-.93.1-.93.07-.52-.5a2.7 2.7 0 0 1-.96-1.7l-.13-.6.43-.57c.68-.9.68-.9 1.46-1.1.4-.1.65-.2.83-.33.13-.099.65-.579 1.14-1.069l.9-.9-.7-.7-.7-.7-1.95.54c-1.07.3-1.96.53-1.97.53-.03 0-2.23 2.48-2.63 2.97l-.29.35.28 1.03c.16.56.3 1.16.31 1.34l.03.3-.34.23c-.37.23-2.22 1.3-2.84 1.63-.36.2-.37.2-.44.1-.08-.1-.23-.6-.32-1.03-.18-.86-.17-2.75.02-3.73a8.84 8.839 0 0 1 7.9-6.93c.43-.03.77-.08.78-.1.06-.17.5-2.999.47-3.039-.01-.02-.1-.02-.2-.03Zm3.68.67c-.2 0-.3.1-.37.38-.06.23-.46 2.42-.46 2.52 0 .04.1.11.22.16a8.51 8.499 0 0 1 2.99 2 8.38 8.379 0 0 1 2.16 3.449 6.9 6.9 0 0 1 .4 2.8c0 1.07 0 1.27-.1 1.73a9.37 9.369 0 0 1-1.76 3.769c-.32.4-.98 1.06-1.37 1.38-.38.32-1.54 1.1-1.7 1.14-.1.03-.1.06-.07.26.03.18.64 2.56.7 2.78l.06.06a12.07 12.058 0 0 0 7.27-9.4c.13-.77.13-2.58 0-3.4a11.96 11.948 0 0 0-5.73-8.578c-.7-.42-2.05-1.06-2.25-1.06Z"/></svg>
-          </span>
-          <h3>Modrinth</h3>
-          <p>Загрузка через сайт и Modrinth App, автоматические обновления и аккуратная страница мода с описанием, скриншотами и списком версий.</p>
-          <ul class="dl-facts">
-            <li>автообновление лаунчером</li>
-            <li>версии под 26.2 и 26.3</li>
-            <li>статистика загрузок</li>
-          </ul>
-        </article>
-
-        <article class="dl-card dl-curseforge reveal" style="--d:.16s">
-          <span class="dl-soon">Скоро</span>
-          <span class="dl-logo" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M18.326 9.2145S23.2261 8.4418 24 6.1882h-7.5066V4.4H0l2.0318 2.3576V9.173s5.1267-.2665 7.1098 1.2372c2.7146 2.516-3.053 5.917-3.053 5.917L5.0995 19.6c1.5465-1.4726 4.494-3.3775 9.8983-3.2857-2.0565.65-4.1245 1.6651-5.7344 3.2857h10.9248l-1.0288-3.2726s-7.918-4.6688-.8336-7.1127z"/></svg>
-          </span>
-          <h3>CurseForge</h3>
-          <p>Самая большая аудитория готовых сборок: установка из CurseForge App, профили серверов и соседство с популярными модпаками.</p>
-          <ul class="dl-facts">
-            <li>CurseForge App</li>
-            <li>профили серверов</li>
-            <li>модпаки и зависимости</li>
-          </ul>
-        </article>
-      </div>
-
-      <div class="callout callout-info dl-note reveal">
-        <p class="callout-head"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01"/><path d="M11 12h1v4h1"/></svg>Публикации ещё не открыты</p>
-        <p>Карточки станут ссылками в день первого публичного релиза: тогда же появится прямая загрузка JAR на каждой площадке. Анонсы выходят в <a href="#community">Discord</a>, там же можно задать вопрос о настройке.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="community">
-    <div class="container">
-      <div class="discord-widget reveal" id="discord-widget">
-        <div class="discord-glow" aria-hidden="true"></div>
-        <div class="discord-layout">
-          <div class="discord-identity">
-            <p class="discord-eyebrow">
-              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.27 5.33C17.94 4.71 16.5 4.26 15 4a.09.09 0 0 0-.07.03c-.18.33-.39.76-.53 1.09a16.09 16.09 0 0 0-4.8 0c-.14-.34-.35-.76-.54-1.09-.01-.02-.04-.03-.07-.03-1.5.26-2.93.71-4.27 1.33-.01 0-.02.01-.03.02-2.72 4.07-3.47 8.03-3.1 11.95 0 .02.01.04.03.05 1.8 1.32 3.53 2.12 5.24 2.65.03.01.06 0 .07-.02.4-.55.76-1.13 1.07-1.74.02-.04 0-.08-.04-.09-.57-.22-1.11-.48-1.64-.78-.04-.02-.04-.08-.01-.11.11-.08.22-.17.33-.25.02-.02.05-.02.07-.01 3.44 1.57 7.15 1.57 10.55 0 .02-.01.05-.01.07.01.11.09.22.17.33.26.04.03.04.09-.01.11-.52.31-1.07.56-1.64.78-.04.01-.05.06-.04.09.32.61.68 1.19 1.07 1.74.03.01.06.02.09.01 1.72-.53 3.45-1.33 5.25-2.65.02-.01.03-.03.03-.05.44-4.53-.73-8.46-3.1-11.95-.01-.01-.02-.02-.04-.02zM8.52 14.91c-1.03 0-1.89-.95-1.89-2.12s.84-2.12 1.89-2.12c1.06 0 1.9.96 1.89 2.12 0 1.17-.84 2.12-1.89 2.12zm6.97 0c-1.03 0-1.89-.95-1.89-2.12s.84-2.12 1.89-2.12c1.06 0 1.9.96 1.89 2.12 0 1.17-.83 2.12-1.89 2.12z" fill="currentColor" stroke="none"/></svg>
-              Discord сообщества
-            </p>
-            <div class="discord-profile">
-              <span class="discord-avatar">
-                <img id="discord-icon" src="https://cdn.discordapp.com/icons/1567738200682668113/7ede47107504a44de4344b35b71c6245.png?size=256" alt="Аватар сервера Sunrise Studios" width="72" height="72" loading="lazy" decoding="async" referrerpolicy="no-referrer">
-                <svg class="discord-avatar-fallback" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
-              </span>
-              <div class="discord-title-group">
-                <h2 class="discord-name" id="discord-name">Sunrise Studios</h2>
-                <div class="discord-stats">
-                  <span class="discord-stat is-online"><i class="discord-dot" aria-hidden="true"></i><strong id="discord-online">2</strong>&nbsp;онлайн</span>
-                  <span class="discord-stat"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><strong id="discord-members">9</strong>&nbsp;участников</span>
-                </div>
+        <div class="community-directory" aria-label="Каналы сервера Discord">
+          <div class="community-directory-head">
+            <span>Каналы сервера</span>
+            <code>3KHgzWhAN9</code>
+          </div>
+          <ul class="community-list">
+            <li class="community-row">
+              <span class="community-row-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></span>
+              <div class="community-row-body">
+                <strong># анонсы-релизов</strong>
+                <span>Выход новых версий, патчи 26.2 и 26.3, заметки к сборкам</span>
               </div>
-            </div>
-            <p class="discord-desc">Поддержка по настройке плагина, анонсы свежих сборок и обсуждение идей. Заходите, задавайте вопросы о модулях, прокси или API и делитесь своими сборками серверов.</p>
-            <div class="discord-actions">
-              <a class="btn discord-btn" href="https://discord.gg/3KHgzWhAN9" target="_blank" rel="noopener noreferrer">
-                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
-                Присоединиться
-              </a>
-              <button class="btn discord-copy" id="discord-copy-invite" type="button" data-invite="https://discord.gg/3KHgzWhAN9">
-                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
-                <span>discord.gg/3KHgzWhAN9</span>
-              </button>
-            </div>
-          </div>
-
-          <div class="discord-board" aria-label="Разделы сервера Discord">
-            <div class="discord-board-head">
-              <span class="discord-board-title">Что внутри сервера</span>
-              <span class="discord-board-badge">3KHgzWhAN9</span>
-            </div>
-            <ul class="discord-channels">
-              <li class="discord-channel">
-                <span class="discord-ch-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></span>
-                <div>
-                  <strong># анонсы-релизов</strong>
-                  <span>выход новых версий, патчи 26.2 и 26.3, заметки к сборкам</span>
-                </div>
-              </li>
-              <li class="discord-channel">
-                <span class="discord-ch-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.2 9.3a2.9 2.9 0 0 1 5.6 1c0 1.9-2.8 2.4-2.8 4"/><path d="M12 17.4h.01"/></svg></span>
-                <div>
-                  <strong># помощь-и-настройка</strong>
-                  <span>вопросы по YAML-конфигам, Velocity, базам данных и правам</span>
-                </div>
-              </li>
-              <li class="discord-channel">
-                <span class="discord-ch-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></svg></span>
-                <div>
-                  <strong># идеи-и-аддоны</strong>
-                  <span>предложения по новым модулям и обсуждение Java API</span>
-                </div>
-              </li>
-            </ul>
-          </div>
+            </li>
+            <li class="community-row">
+              <span class="community-row-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.2 9.3a2.9 2.9 0 0 1 5.6 1c0 1.9-2.8 2.4-2.8 4"/><path d="M12 17.4h.01"/></svg></span>
+              <div class="community-row-body">
+                <strong># помощь-и-настройка</strong>
+                <span>Вопросы по YAML-конфигам, Velocity, базам данных и правам</span>
+              </div>
+            </li>
+            <li class="community-row">
+              <span class="community-row-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></svg></span>
+              <div class="community-row-body">
+                <strong># идеи-и-аддоны</strong>
+                <span>Предложения по новым модулям и обсуждение Java API</span>
+              </div>
+            </li>
+          </ul>
         </div>
       </div>
     </div>
@@ -466,6 +404,7 @@ api.placeholders().register(this, "status", (p, arg) -&gt;
   <a href="docs.html"><svg class="dock-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg><span>Доки</span></a>
   <a href="updates.html"><svg class="dock-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg><span>Релизы</span></a>
   <a href="roadmap.html"><svg class="dock-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14"/><path d="M8 8h8"/><path d="M8 12h8"/><path d="M8 16h5"/></svg><span>План</span><em class="dock-badge" aria-label="Скоро">Скоро</em></a>
+  <button class="dock-btn" type="button" data-settings-open aria-haspopup="dialog" aria-label="Настройки"><svg class="dock-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg><span>Настройки</span></button>
 </nav>
 
 </body>
