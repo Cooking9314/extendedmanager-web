@@ -1233,12 +1233,16 @@
   var SETTINGS_KEY = 'em-settings';
   var SETTINGS_DEFAULT = { theme: 'dark', ligatures: true, nerdfont: false };
 
+  function normalizeTheme(value) {
+    return value === 'light' || value === 'amoled' ? value : 'dark';
+  }
+
   function readSettings() {
     try {
       var raw = window.localStorage ? window.localStorage.getItem(SETTINGS_KEY) : null;
       var parsed = raw ? JSON.parse(raw) : {};
       return {
-        theme: parsed && parsed.theme === 'light' ? 'light' : 'dark',
+        theme: normalizeTheme(parsed && parsed.theme),
         ligatures: parsed && parsed.ligatures === false ? false : true,
         nerdfont: Boolean(parsed && parsed.nerdfont === true)
       };
@@ -1259,7 +1263,10 @@
     root.setAttribute('data-ligatures', state.ligatures ? 'on' : 'off');
     root.setAttribute('data-nerdfont', state.nerdfont ? 'on' : 'off');
     var themeMeta = $('meta[name="theme-color"]');
-    if (themeMeta) themeMeta.setAttribute('content', state.theme === 'light' ? '#f6f7fb' : '#0b0d12');
+    if (themeMeta) {
+      var metaColor = state.theme === 'light' ? '#f6f7fb' : (state.theme === 'amoled' ? '#000000' : '#0b0d12');
+      themeMeta.setAttribute('content', metaColor);
+    }
   }
 
   function initSettings() {
@@ -1280,24 +1287,38 @@
             '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>' +
           '</button>' +
         '</div>' +
-        '<div class="settings-notice" role="note">' +
-          '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>' +
-          '<p>Настройки сохраняются локально в кэше браузера (localStorage) и действуют только на этом устройстве. При очистке данных сайта они вернутся к стандартным.</p>' +
+        '<div class="callout callout-warning settings-notice" role="alert">' +
+          '<p class="callout-head">' +
+            '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>' +
+            'Предупреждение' +
+          '</p>' +
+          '<p>Настройки хранятся локально в кэше браузера (<code>localStorage</code>) и действуют только на этом устройстве. При очистке данных сайта они сбросятся к стандартным.</p>' +
         '</div>' +
         '<div class="settings-body">' +
           '<div class="settings-row settings-row-theme">' +
             '<div class="settings-row-info">' +
               '<span class="settings-label" id="settings-theme-label">Тема оформления</span>' +
-              '<span class="settings-desc">Светлая или тёмная палитра интерфейса</span>' +
+              '<span class="settings-desc">Светлая, тёмная или чистая чёрная AMOLED-палитра</span>' +
             '</div>' +
             '<div class="settings-segmented" role="radiogroup" aria-labelledby="settings-theme-label">' +
               '<button type="button" class="settings-seg-btn" data-theme-opt="dark" role="radio" aria-checked="true">' +
-                '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>' +
-                '<span>Тёмная</span>' +
+                '<span class="settings-seg-main">' +
+                  '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>' +
+                  '<span>Тёмная</span>' +
+                '</span>' +
+              '</button>' +
+              '<button type="button" class="settings-seg-btn" data-theme-opt="amoled" role="radio" aria-checked="false">' +
+                '<span class="settings-seg-main">' +
+                  '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 18a6 6 0 0 0 0-12v12z"/></svg>' +
+                  '<span>AMOLED</span>' +
+                '</span>' +
+                '<span class="settings-seg-badge">Экспериментально</span>' +
               '</button>' +
               '<button type="button" class="settings-seg-btn" data-theme-opt="light" role="radio" aria-checked="false">' +
-                '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>' +
-                '<span>Светлая</span>' +
+                '<span class="settings-seg-main">' +
+                  '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>' +
+                  '<span>Светлая</span>' +
+                '</span>' +
               '</button>' +
             '</div>' +
           '</div>' +
@@ -1402,7 +1423,7 @@
 
     themeBtns.forEach(function (btn) {
       btn.addEventListener('click', function () {
-        var nextTheme = btn.getAttribute('data-theme-opt') === 'light' ? 'light' : 'dark';
+        var nextTheme = normalizeTheme(btn.getAttribute('data-theme-opt'));
         commit({ theme: nextTheme, ligatures: state.ligatures, nerdfont: state.nerdfont });
       });
     });
