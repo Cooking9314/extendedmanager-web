@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>План обновлений Extended Manager</title>
-<meta name="description" content="Что запланировано в Extended Manager дальше: дорожная карта релизов плагина. Пока страница готовится, смотрите историю релизов и документацию.">
+<meta name="description" content="План будущих обновлений Extended Manager: версия 0.16.0 «More Extension» — переход на Minecraft 26.4 «Deep Freeze», расширение системы SID, word filter в модуле Chat и семь новых команд.">
 <meta name="theme-color" content="#0b0d12">
-<meta property="og:title" content="План обновлений Extended Manager">
-<meta property="og:description" content="Дорожная карта Extended Manager готовится: история релизов и документация уже доступны.">
+<meta property="og:title" content="План обновлений Extended Manager — 0.16.0 «More Extension»">
+<meta property="og:description" content="Что готовится в Extended Manager 0.16.0 «More Extension»: Minecraft 26.4 «Deep Freeze», SID для пользователей и групп, фильтр слов в чате, /msg, /teammsg и семь новых команд.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234fa9ff'/%3E%3Cstop offset='1' stop-color='%237d5cff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Cpath d='M13.69%2020.63L6%2020.63L6%2011.37L13.52%2011.37L13.52%2013.73L9.07%2013.73L9.07%2014.81L12.98%2014.81L12.98%2017.06L9.07%2017.06L9.07%2018.27L13.69%2018.27L13.69%2020.63M17.74%2020.63L14.9%2020.63L14.9%2011.37L17.46%2011.37L20.47%2016.3L23.41%2011.37L25.97%2011.37L26%2020.63L23.16%2020.63L23.13%2016.41L21.12%2019.79L19.75%2019.79L17.74%2016.56L17.74%2020.63' fill='%23fff'/%3E%3C/svg%3E">
 <script>(function(){try{var s=JSON.parse(localStorage.getItem('em-settings')||'{}');var d=document.documentElement;var t=s.theme==='light'?'light':(s.theme==='amoled'?'amoled':'dark');d.setAttribute('data-theme',t);d.setAttribute('data-ligatures',s.ligatures===false?'off':'on');d.setAttribute('data-nerdfont',s.nerdfont===true?'on':'off');var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='light'?'#f6f7fb':(t==='amoled'?'#000000':'#0b0d12'));}catch(e){}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="index.css?v=28">
-<script src="script.js?v=28" defer></script>
+<link rel="stylesheet" href="index.css?v=31">
+<script src="script.js?v=30" defer></script>
 </head>
 <body class="roadmap-page">
 
@@ -38,7 +38,7 @@
       <a href="index.html"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Главная</a>
       <a href="docs.html"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>Документация</a>
       <a href="updates.html"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>Обновления</a>
-      <a href="roadmap.html" class="is-active" aria-current="page"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14"/><path d="M8 8h8"/><path d="M8 12h8"/><path d="M8 16h5"/></svg>План обновлений<span class="nav-soon">скоро</span></a>
+      <a href="roadmap.html" class="is-active" aria-current="page"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14"/><path d="M8 8h8"/><path d="M8 12h8"/><path d="M8 16h5"/></svg>План обновлений</a>
     </nav>
     <div class="header-actions">
       <button class="header-settings-btn" type="button" data-settings-open aria-haspopup="dialog" aria-label="Настройки сайта">
@@ -54,25 +54,408 @@
 
 <main id="top">
 
-  <section class="section roadmap-hero">
+  <section class="page-head roadmap-hero">
     <div class="container">
-      <p class="eyebrow reveal">Extended Manager · roadmap</p>
-      <h1 class="reveal">План <span class="accent">обновлений</span></h1>
-      <p class="lead reveal">
-        Раздел готовится. Здесь появятся направления, над которыми идёт работа: что
-        запланировано в следующих релизах, на каком этапе каждая задача и когда её ждать.
+      <p class="crumbs"><a href="index.html">Главная</a> <span>/</span> План обновлений</p>
+      <h1>Дорожная <span class="accent">карта</span></h1>
+      <p class="page-lead">
+        Маршрут развития Extended Manager от текущего релиза 0.15.1 к версии 0.16.0 «More Extension»:
+        переход на Minecraft 26.4 «Deep Freeze», развитие SID, обновление чата и новые команды.
       </p>
-      <p class="page-updated"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 7.4v5l3.2 1.9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span>Последнее изменение: <strong>19 ноября 2026</strong></span></p>
+      <p class="page-updated"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 7.4v5l3.2 1.9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span>Последнее изменение: <strong>10 декабря 2026</strong></span></p>
 
-      <div class="callout callout-warn reveal">
-        <p class="callout-head"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>Пока пусто</p>
-        <p>Список задач ещё не опубликован, чтобы не обещать того, что не вошло в релиз. Как только план будет готов, страница наполнится и получит те же карточки, что и история релизов.</p>
+      <div class="rm-track" aria-label="Траектория релизов">
+        <a class="rm-track-step is-done" href="updates.html#v0-15-1">
+          <div class="rm-track-kicker">
+            <strong>Пройдено</strong>
+            <span>23 ноября 2026</span>
+          </div>
+          <div class="rm-track-title"><code>0.15.1</code><span>«Addon API»</span></div>
+          <p class="rm-track-desc">Java API для аддонов, 14 сервисов, 12 событий и база 0.15.x на Paper 26.3.</p>
+          <span class="rm-track-meta">Открыть релиз →</span>
+        </a>
+
+        <a class="rm-track-step is-active" href="#plan-mc">
+          <div class="rm-track-kicker">
+            <strong>Следующий рубеж</strong>
+            <span>4 этапа · 7 команд</span>
+          </div>
+          <div class="rm-track-title"><code>0.16.0</code><span>«More Extension»</span></div>
+          <p class="rm-track-desc">Minecraft 26.4 «Deep Freeze», расширенный SID, Word Filter, чат и команды сервера.</p>
+          <span class="rm-track-meta">MC 26.4 · В плане</span>
+        </a>
+
+        <a class="rm-track-step is-horizon" href="index.html#community">
+          <div class="rm-track-kicker">
+            <strong>Горизонт</strong>
+            <span>После 0.16.0</span>
+          </div>
+          <div class="rm-track-title"><span>Следующие ветки</span></div>
+          <p class="rm-track-desc">Дальнейшее расширение модулей, интеграций и сбор предложений от администраторов.</p>
+          <span class="rm-track-meta">Предложить идею в Discord →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section roadmap-section" aria-label="Маршрут обновления 0.16.0">
+    <div class="container">
+      <div class="rm-toolbar reveal">
+        <div class="rm-filter-group" role="group" aria-label="Фильтр изменений">
+          <button class="rm-filter-btn is-active" type="button" data-rm-filter="all" aria-pressed="true">
+            <span>Все пункты</span>
+            <span class="rm-filter-count">12</span>
+          </button>
+          <button class="rm-filter-btn" type="button" data-rm-filter="new" aria-pressed="false">
+            <span>Новое</span>
+            <span class="rm-filter-count">7</span>
+          </button>
+          <button class="rm-filter-btn" type="button" data-rm-filter="diff" aria-pressed="false">
+            <span>Было → Стало</span>
+            <span class="rm-filter-count">5</span>
+          </button>
+        </div>
+
+        <nav class="rm-stage-jumps" aria-label="Переход к этапам">
+          <a class="rm-jump-link" href="#plan-mc">01 · MC 26.4</a>
+          <a class="rm-jump-link" href="#plan-sid">02 · SID</a>
+          <a class="rm-jump-link" href="#plan-chat">03 · Chat</a>
+          <a class="rm-jump-link" href="#plan-cmds">04 · Команды</a>
+        </nav>
+      </div>
+
+      <div class="rm-route">
+        <div class="rm-anchor is-done reveal">
+          <div class="rm-anchor-main">
+            <span class="rm-anchor-ver">0.15.1 «Addon API»</span>
+            <span class="rm-anchor-text">Отправная база · Paper API 26.3 (и сборка 26.2)</span>
+          </div>
+          <a class="rm-anchor-link" href="updates.html#v0-15-1">История релизов →</a>
+        </div>
+
+        <article class="rm-milestone reveal" id="plan-mc" data-tone="aqua" aria-labelledby="plan-mc-title">
+          <span class="rm-node" aria-hidden="true">01</span>
+          <div class="rm-stage">
+            <header class="rm-stage-head">
+              <div class="rm-stage-kicker">
+                <span class="rm-kicker-accent">Этап 01 · Платформа</span>
+                <span aria-hidden="true">·</span>
+                <span>0.16.0 «More Extension»</span>
+                <span aria-hidden="true">·</span>
+                <span>Было → Стало</span>
+              </div>
+              <div class="rm-stage-title-row">
+                <h2 id="plan-mc-title">Переход на новую версию игры</h2>
+              </div>
+              <p class="rm-stage-lead">Перевод ядра и всех модулей Extended Manager на актуальную версию Minecraft 26.4 «Deep Freeze».</p>
+            </header>
+
+            <div class="roadmap-mc-banner" data-rm-item data-rm-kind="diff">
+              <div>
+                <strong>Minecraft 26.4 «Deep Freeze»</strong>
+                <p>Целевая версия игры для всей ветки 0.16.0 и совместимых модулей.</p>
+              </div>
+              <div class="roadmap-mc-actions">
+                <a class="roadmap-wiki-link" href="https://ru.minecraft.wiki/w/26.4_(Java_Edition)" target="_blank" rel="noopener noreferrer">
+                  <span>Minecraft Wiki · 26.4</span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </a>
+                <span class="roadmap-mc-ver">MC 26.4</span>
+              </div>
+            </div>
+
+            <div class="roadmap-diff" data-rm-item data-rm-kind="diff">
+              <div class="roadmap-diff-side is-before">
+                <span class="roadmap-diff-label">Было</span>
+                <p>В ветке <code>0.15.x</code> основная сборка работала на <strong>Paper API 26.3</strong>, а для <strong>Minecraft 26.2</strong> поддерживалась отдельная сборка.</p>
+              </div>
+              <div class="roadmap-diff-side is-after">
+                <span class="roadmap-diff-label">Стало</span>
+                <p>В <code>0.16.0</code> плагин переходит на единую актуальную базу <strong>Minecraft 26.4 «Deep Freeze»</strong>.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="rm-milestone reveal" id="plan-sid" aria-labelledby="plan-sid-title">
+          <span class="rm-node" aria-hidden="true">02</span>
+          <div class="rm-stage">
+            <header class="rm-stage-head">
+              <div class="rm-stage-kicker">
+                <span class="rm-kicker-accent">Этап 02 · Идентификация</span>
+                <span aria-hidden="true">·</span>
+                <span>Пользователи и группы</span>
+                <span aria-hidden="true">·</span>
+                <span>LuckPerms</span>
+              </div>
+              <div class="rm-stage-title-row">
+                <h2 id="plan-sid-title">Улучшение системы <code>SID</code></h2>
+              </div>
+              <p class="rm-stage-lead">Унификация формата пользовательских идентификаторов и добавление групповых идентификаторов на базе LuckPerms.</p>
+            </header>
+
+            <div class="roadmap-diff" data-rm-item data-rm-kind="diff">
+              <div class="roadmap-diff-side is-before">
+                <span class="roadmap-diff-label">Было</span>
+                <p><code>SID</code> использовался только для аккаунтов игроков (мультиаккаунты, наказания в <code>SID_config.yml</code>, плейсхолдер <code>%em_sid%</code>); идентификаторов групп не было.</p>
+              </div>
+              <div class="roadmap-diff-side is-after">
+                <span class="roadmap-diff-label">Стало</span>
+                <p>Формат пользователя расширен до <code>U:XXXXXX</code> (<code>A-Z</code>, <code>0-9</code>), и появился отдельный идентификатор группы <code>G:OWNER</code> на основе <code>LuckPerms</code>.</p>
+              </div>
+            </div>
+
+            <div class="roadmap-sid-grid">
+              <div class="roadmap-subcard" data-rm-item data-rm-kind="diff">
+                <div class="roadmap-subcard-top">
+                  <h3>Идентификатор пользователя</h3>
+                  <span class="rm-kind-text is-diff">Было → Стало</span>
+                </div>
+                <code class="roadmap-sid-sample">U:XXXXXX</code>
+                <dl class="roadmap-legend">
+                  <div class="roadmap-legend-row">
+                    <dt><code>U</code></dt>
+                    <dd>Пользователь (<code>User</code>)</dd>
+                  </div>
+                  <div class="roadmap-legend-row">
+                    <dt><code>XXXXXX</code></dt>
+                    <dd>Номер аккаунта (использует символы <code>A-Z</code>, <code>0-9</code>)</dd>
+                  </div>
+                </dl>
+              </div>
+
+              <div class="roadmap-subcard" data-rm-item data-rm-kind="new">
+                <div class="roadmap-subcard-top">
+                  <h3>Идентификатор группы</h3>
+                  <span class="rm-kind-text is-new">Новое</span>
+                </div>
+                <code class="roadmap-sid-sample">G:OWNER</code>
+                <dl class="roadmap-legend">
+                  <div class="roadmap-legend-row">
+                    <dt><code>G</code></dt>
+                    <dd>Группа / привилегия / роль (<code>Group</code>)</dd>
+                  </div>
+                  <div class="roadmap-legend-row">
+                    <dt><code>OWNER</code></dt>
+                    <dd>Название группы (из <code>LuckPerms</code>)</dd>
+                  </div>
+                </dl>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="rm-milestone reveal" id="plan-chat" data-tone="green" aria-labelledby="plan-chat-title">
+          <span class="rm-node" aria-hidden="true">03</span>
+          <div class="rm-stage">
+            <header class="rm-stage-head">
+              <div class="rm-stage-kicker">
+                <span class="rm-kicker-accent">Этап 03 · Модуль Chat</span>
+                <span aria-hidden="true">·</span>
+                <span>Фильтрация слов и команды общения</span>
+              </div>
+              <div class="rm-stage-title-row">
+                <h2 id="plan-chat-title">Обновление модуля <code>Chat</code></h2>
+              </div>
+              <p class="rm-stage-lead">Встроенная система Word Filter с тремя режимами реакции и перевод <code>/msg</code> и <code>/teammsg</code> под управление Extended Manager.</p>
+            </header>
+
+            <div class="roadmap-chat-split">
+              <div class="roadmap-filter-box" data-rm-item data-rm-kind="diff">
+                <div class="roadmap-filter-head">
+                  <h3>Система фильтрации слов (Word Filter)</h3>
+                  <code class="roadmap-path">extendedmanager/chat/word_filter.yml</code>
+                </div>
+
+                <div class="roadmap-diff">
+                  <div class="roadmap-diff-side is-before">
+                    <span class="roadmap-diff-label">Было</span>
+                    <p>В модуле <code>chat</code> были только базовые правила <code>anti-spam</code>, <code>anti-caps</code> и <code>links</code> в <code>chat_config.yml</code> без фильтра по словарю.</p>
+                  </div>
+                  <div class="roadmap-diff-side is-after">
+                    <span class="roadmap-diff-label">Стало</span>
+                    <p>Отдельная система <strong>Word Filter</strong> в <code>chat/word_filter.yml</code> со списком слов и тремя режимами реакции.</p>
+                  </div>
+                </div>
+
+                <div class="code-block">
+                  <button class="copy-btn" type="button">Копировать</button>
+                  <pre><code><span class="tok-key">word-filter</span><span class="tok-punc">:</span>
+  <span class="tok-key">enabled</span><span class="tok-punc">:</span> <span class="tok-bool">true</span>
+  <span class="tok-key">mode</span><span class="tok-punc">:</span> <span class="tok-str">"block"</span>
+  <span class="tok-key">words</span><span class="tok-punc">:</span>
+    <span class="tok-punc">-</span> <span class="tok-str">"badword1"</span>
+    <span class="tok-punc">-</span> <span class="tok-str">"badword2"</span></code></pre>
+                </div>
+
+                <p class="roadmap-sublabel">Режимы работы системы</p>
+                <div class="roadmap-modes">
+                  <div class="roadmap-mode roadmap-mode-block">
+                    <code>block</code>
+                    <span>Полная блокировка сообщения</span>
+                  </div>
+                  <div class="roadmap-mode roadmap-mode-censor">
+                    <code>censor</code>
+                    <span>Цензура сообщения</span>
+                  </div>
+                  <div class="roadmap-mode roadmap-mode-notify">
+                    <code>notify</code>
+                    <span>Уведомление администрации</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="roadmap-chat-cmds" data-rm-item data-rm-kind="diff">
+                <div class="roadmap-subcard-top">
+                  <p class="roadmap-sublabel">Команды чата через Extended Manager</p>
+                  <span class="rm-kind-text is-diff">Было → Стало</span>
+                </div>
+                <div class="roadmap-diff">
+                  <div class="roadmap-diff-side is-before">
+                    <span class="roadmap-diff-label">Было</span>
+                    <p>Личные <code>/msg</code> (<code>/tell</code>, <code>/w</code>) и командный чат <code>/teammsg</code> (<code>/tm</code>) работали через стандартный сервер Minecraft.</p>
+                  </div>
+                  <div class="roadmap-diff-side is-after">
+                    <span class="roadmap-diff-label">Стало</span>
+                    <p>Обе команды и их алиасы полностью переходят под управление модуля <code>Chat</code> в Extended Manager.</p>
+                  </div>
+                </div>
+                <div class="roadmap-chat-cmd-grid">
+                  <div class="roadmap-chat-cmd">
+                    <span class="roadmap-chat-cmd-main">/msg</span>
+                    <p>Личные сообщения через Extended Manager. Алиасы: <code>/tell</code>, <code>/w</code>.</p>
+                  </div>
+                  <div class="roadmap-chat-cmd">
+                    <span class="roadmap-chat-cmd-main">/teammsg</span>
+                    <p>Командный чат через Extended Manager. Алиас: <code>/tm</code>.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="rm-milestone reveal" id="plan-cmds" aria-labelledby="plan-cmds-title">
+          <span class="rm-node" aria-hidden="true">04</span>
+          <div class="rm-stage">
+            <header class="rm-stage-head">
+              <div class="rm-stage-kicker">
+                <span class="rm-kicker-accent">Этап 04 · Команды</span>
+                <span aria-hidden="true">·</span>
+                <span>Телепортация, администрирование и диагностика</span>
+                <span aria-hidden="true">·</span>
+                <span>7 команд</span>
+              </div>
+              <div class="rm-stage-title-row">
+                <h2 id="plan-cmds-title">Новые команды</h2>
+              </div>
+              <p class="rm-stage-lead">Шесть новых игровых команд, интеграция <code>AdminAction</code> и перенос <code>/serverinfo</code> из Discord прямо в игровой чат.</p>
+            </header>
+
+            <div class="roadmap-cmd-grid">
+              <div class="roadmap-cmd" data-rm-item data-rm-kind="new">
+                <div class="roadmap-cmd-head">
+                  <code class="roadmap-cmd-sig">/return &lt;player&gt;</code>
+                  <span class="rm-kind-text is-new">Новое</span>
+                </div>
+                <p class="roadmap-cmd-desc">Возвращение на прежнее место, которое было до телепортации.</p>
+                <div class="roadmap-aa">
+                  <span class="roadmap-aa-title">AdminAction</span>
+                  <ul class="roadmap-aa-list">
+                    <li><code>&lt;admin&gt; вернул &lt;self&gt;</code><span>себя</span></li>
+                    <li><code>&lt;admin&gt; вернул &lt;player&gt;</code><span>игрока</span></li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="roadmap-cmd" data-rm-item data-rm-kind="new">
+                <div class="roadmap-cmd-head">
+                  <code class="roadmap-cmd-sig">/tpall &lt;player&gt;</code>
+                  <span class="rm-kind-text is-new">Новое</span>
+                </div>
+                <p class="roadmap-cmd-desc">Телепортирует всех игроков, находящихся онлайн, к другому игроку.</p>
+                <div class="roadmap-aa">
+                  <span class="roadmap-aa-title">AdminAction</span>
+                  <ul class="roadmap-aa-list">
+                    <li><code>&lt;admin&gt; телепортировал всех &lt;self&gt;</code><span>к себе</span></li>
+                    <li><code>&lt;admin&gt; телепортировал всех к &lt;player&gt;</code><span>к игроку</span></li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="roadmap-cmd roadmap-cmd-wide" data-rm-item data-rm-kind="new">
+                <div class="roadmap-cmd-head">
+                  <code class="roadmap-cmd-sig">/tppos &lt;x&gt; &lt;y&gt; &lt;z&gt; &lt;yaw(необязательно)&gt; &lt;pitch(необязательно)&gt; &lt;world(необязательно)&gt;</code>
+                  <span class="rm-kind-text is-new">Новое</span>
+                </div>
+                <p class="roadmap-cmd-desc">Телепортация на указанные координаты с необязательными углами поворота <code>yaw</code>, <code>pitch</code> и именем мира <code>world</code>.</p>
+                <div class="roadmap-aa">
+                  <span class="roadmap-aa-title">AdminAction</span>
+                  <ul class="roadmap-aa-list">
+                    <li><code>&lt;admin&gt; телепортировал &lt;player&gt; на &lt;coordinate&gt;</code><span>игрока</span></li>
+                    <li><code>&lt;admin&gt; телепортировал &lt;self&gt; на &lt;coordinate&gt;</code><span>себя</span></li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="roadmap-cmd" data-rm-item data-rm-kind="new">
+                <div class="roadmap-cmd-head">
+                  <code class="roadmap-cmd-sig">/hat</code>
+                  <span class="rm-kind-text is-new">Новое</span>
+                </div>
+                <p class="roadmap-cmd-desc">Перемещает предмет, который держится в руке, в слот головы.</p>
+              </div>
+
+              <div class="roadmap-cmd" data-rm-item data-rm-kind="new">
+                <div class="roadmap-cmd-head">
+                  <code class="roadmap-cmd-sig">/sudo &lt;player&gt; &lt;command&gt;</code>
+                  <span class="rm-kind-text is-new">Новое</span>
+                </div>
+                <p class="roadmap-cmd-desc">Выполнение команды от имени указанного игрока.</p>
+              </div>
+
+              <div class="roadmap-cmd" id="plan-cmd-serverinfo" data-rm-item data-rm-kind="diff">
+                <div class="roadmap-cmd-head">
+                  <code class="roadmap-cmd-sig">/serverinfo</code>
+                  <span class="rm-kind-text is-diff">Было → Стало</span>
+                </div>
+                <p class="roadmap-cmd-desc">Активирует <code>scoreboard</code> и <code>bossbar</code> с подробной информацией о сервере.</p>
+                <div class="roadmap-diff is-compact">
+                  <div class="roadmap-diff-side is-before">
+                    <span class="roadmap-diff-label">Было</span>
+                    <p>В <code>0.15.0</code> существовала только слеш-команда Discord-бота <code>/serverinfo</code> (<code>discord/embed/embed_serverinfo.json</code>).</p>
+                  </div>
+                  <div class="roadmap-diff-side is-after">
+                    <span class="roadmap-diff-label">Стало</span>
+                    <p>Внутриигровая команда <code>/serverinfo</code> прямо на сервере со <code>scoreboard</code> и <code>bossbar</code>.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="roadmap-cmd" data-rm-item data-rm-kind="new">
+                <div class="roadmap-cmd-head">
+                  <code class="roadmap-cmd-sig">/playerinfo</code>
+                  <span class="rm-kind-text is-new">Новое</span>
+                </div>
+                <p class="roadmap-cmd-desc">Выводит подробную информацию об игроке в чат.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <div class="rm-anchor is-horizon reveal">
+          <div class="rm-anchor-main">
+            <span class="rm-anchor-ver">Горизонт · После 0.16.0</span>
+            <span class="rm-anchor-text">Планы следующих обновлений формируются по отзывам администраторов</span>
+          </div>
+          <a class="rm-anchor-link" href="index.html#community">Обсудить в Discord →</a>
+        </div>
       </div>
 
       <div class="grid grid-3 roadmap-links">
         <a class="card reveal" href="updates.html">
           <h3>История релизов</h3>
-          <p>Что уже вышло: от 0.15.0 «Megapatch» до самых первых сборок плагина.</p>
+          <p>Что уже вышло: от 0.15.1 «Addon API» до самых первых сборок плагина.</p>
           <span class="card-more">Открыть</span>
         </a>
         <a class="card reveal" style="--d:.08s" href="docs.html">
@@ -124,7 +507,7 @@
   <a href="index.html"><svg class="dock-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>Главная</span></a>
   <a href="docs.html"><svg class="dock-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg><span>Доки</span></a>
   <a href="updates.html"><svg class="dock-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg><span>Релизы</span></a>
-  <a href="roadmap.html" class="is-active" aria-current="page"><svg class="dock-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14"/><path d="M8 8h8"/><path d="M8 12h8"/><path d="M8 16h5"/></svg><span>План</span><em class="dock-badge" aria-label="Скоро">Скоро</em></a>
+  <a href="roadmap.html" class="is-active" aria-current="page"><svg class="dock-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14"/><path d="M8 8h8"/><path d="M8 12h8"/><path d="M8 16h5"/></svg><span>План</span></a>
   <button class="dock-btn" type="button" data-settings-open aria-haspopup="dialog" aria-label="Настройки"><svg class="dock-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg><span>Настройки</span></button>
 </nav>
 

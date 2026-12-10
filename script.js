@@ -1723,5 +1723,62 @@
     });
   });
 
+  /* ----- Дорожная карта: фильтр и переходы по этапам ----- */
+  function initRoadmap() {
+    var toolbar = $('.rm-toolbar');
+    if (!toolbar) return;
+
+    var filterBtns = $$('.rm-filter-btn', toolbar);
+    var items = $$('[data-rm-item]');
+    var milestones = $$('.rm-milestone');
+    var jumpLinks = $$('.rm-jump-link', toolbar);
+
+    function applyFilter(kind) {
+      filterBtns.forEach(function (btn) {
+        var active = btn.getAttribute('data-rm-filter') === kind;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', String(active));
+      });
+
+      items.forEach(function (item) {
+        var itemKind = item.getAttribute('data-rm-kind');
+        item.hidden = kind !== 'all' && itemKind !== kind;
+      });
+
+      milestones.forEach(function (ms) {
+        var msItems = $$('[data-rm-item]', ms);
+        var anyVisible = msItems.some(function (el) { return !el.hidden; });
+        ms.hidden = !anyVisible;
+      });
+    }
+
+    filterBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        applyFilter(btn.getAttribute('data-rm-filter') || 'all');
+      });
+    });
+
+    jumpLinks.forEach(function (link) {
+      link.addEventListener('click', function (e) {
+        var href = link.getAttribute('href') || '';
+        if (href.charAt(0) !== '#') return;
+        var target = document.getElementById(href.slice(1));
+        if (!target) return;
+        e.preventDefault();
+        if (target.hidden) applyFilter('all');
+        target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+        var stage = $('.rm-stage', target);
+        if (stage) {
+          stage.classList.remove('is-flash');
+          void stage.offsetWidth;
+          stage.classList.add('is-flash');
+          window.setTimeout(function () { stage.classList.remove('is-flash'); }, 1100);
+        }
+      });
+    });
+  }
+
+  initRoadmap();
+
   onScroll();
 })();
